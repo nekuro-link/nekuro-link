@@ -34,3 +34,24 @@
 工作流生成四套 SVG，同时更新 README 里的图片版本和替代文字。无需编辑生成文件。四季横幅继续由 Forest seasons 按北京时间单独更新。
 
 字体为 [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font) 12px proportional zh_hans，字体与许可文件保存在 [.github/profile/font](.github/profile/font)。
+
+## 森林和黑猫
+
+[Forest seasons](https://github.com/nekuro-link/nekuro-link/actions/workflows/forest.yml) 按北京时间换图。3、6、9、12 月的第一天分别进入春、夏、秋、冬。横幅跟随时间，介绍卡片和技术背包仍跟随访客的深浅色设置。
+
+| 北京时间 | 黑猫在做什么 |
+| --- | --- |
+| 05:30–09:30 | 醒来，伸个懒腰 |
+| 09:30–12:00、14:30–17:30 | 坐在石头上看林间小路 |
+| 12:00–14:30 | 晒太阳、打盹，有 15% 的概率遇见小狐狸 |
+| 17:30–19:30 | 扑蝴蝶，冬天换成接雪花 |
+| 19:30–23:00 | 在灯笼旁赏月，有 5% 的概率看到流星。除夕至正月初三优先展示红灯笼和烟花 |
+| 23:00–次日 05:30 | 蜷起来睡觉 |
+
+狐狸和流星按日期各抽一次，所有访客看到同一场景。GitHub 排队或图片缓存可能让切换稍有延迟。
+
+想提前看某个场景，打开 **Forest seasons → Run workflow**，在 main 分支选季节和场景，运行后会暂时更换公开主页横幅。两个选项都选 `auto` 可以立即恢复作息，也可等待下次定时运行。
+
+- `wake` 伸懒腰、`nap` 午睡、`guest` 狐狸、`play` 扑蝶或接雪花、`meteor` 流星、`sleep` 熟睡、`feed` 小鱼干。
+- `dawn`、`day`、`dusk`、`night` 为原版四个时段。`fest` 固定为冬夜烟花，`rain` 固定为原版雨景。
+- 要调概率，修改 [.github/forest.py](.github/forest.py) 的 `FOX_PERCENT` 或 `METEOR_PERCENT`，取值 0 到 100。春节日期表依据[香港天文台公历与农历对照表](https://www.hko.gov.hk/en/gts/time/conversion.htm)整理，已包含到 2050 年。之后可继续补充 `NEW_YEAR`。

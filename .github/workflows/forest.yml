@@ -1,8 +1,9 @@
 name: Forest seasons
 on:
   schedule:
-    # UTC -> Asia/Shanghai 05:30, 09:30, 17:30, 19:30
-    - cron: '30 1,9,11,21 * * *'
+    # UTC -> Asia/Shanghai 05:30, 09:30, 12:00, 14:30, 17:30, 19:30, 23:00
+    - cron: '30 1,6,9,11,21 * * *'
+    - cron: '0 4,15 * * *'
     # Beijing midnight and a retry on Mar 1, Jun 1, Sep 1, Dec 1.
     - cron: '0,17 16 28,29 2 *'
     - cron: '0,17 16 31 5,8 *'
@@ -21,7 +22,7 @@ on:
       scene:
         description: Scene until the next scheduled change
         type: choice
-        options: [auto, dawn, day, dusk, night, rain]
+        options: [auto, wake, day, nap, guest, play, night, meteor, sleep, fest, rain, feed, dawn, dusk]
         default: auto
 permissions:
   contents: write
@@ -48,4 +49,5 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- README.md
           git commit -m 'Update forest banner'
-          git push
+          git pull --rebase origin main
+          git push origin HEAD:main
