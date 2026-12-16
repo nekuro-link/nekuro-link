@@ -55,3 +55,18 @@
 - `wake` 伸懒腰、`nap` 午睡、`guest` 狐狸、`play` 扑蝶或接雪花、`meteor` 流星、`sleep` 熟睡、`feed` 小鱼干。
 - `dawn`、`day`、`dusk`、`night` 为原版四个时段。`fest` 固定为冬夜烟花，`rain` 固定为原版雨景。
 - 要调概率，修改 [.github/forest.py](.github/forest.py) 的 `FOX_PERCENT` 或 `METEOR_PERCENT`，取值 0 到 100。春节日期表依据[香港天文台公历与农历对照表](https://www.hko.gov.hk/en/gts/time/conversion.htm)整理，已包含到 2050 年。之后可继续补充 `NEW_YEAR`。
+
+## 贡献森林与像素成就
+
+[Contribution forest](https://github.com/nekuro-link/nekuro-link/actions/workflows/grove.yml) 每天北京时间 00:23、06:23、12:23、18:23 检查一次。需要立即刷新时，选择 **Run workflow** 和 main 分支。工作流使用仓库自带的 GitHub Actions 令牌，无需配置个人令牌。它只在内容变化时提交，运行失败会保留已发布版本。
+
+- 一棵树对应一个自然月，采用 GitHub 贡献日历日期与对外可见的数量，按北京时间选择展示年份。次年 1 月 1 日开始新一片森林。GitHub 的统计和任务排队都可能有延迟。
+- 创建公开仓库、北京时间 23:00 至次日 05:00 前提交代码、上线投喂彩蛋、自己拥有的公开仓库收到星标、连续 7 天有贡献、自然年累计 100 次贡献，分别点亮六枚徽章。夜间提交按作者时间判断，点亮前检查本人在各公开仓库默认分支最近的 100 次提交。
+- 已获得的徽章保存在 [unlocked.json](assets/grove/unlocked.json)，跨年保留。修改个人介绍和技术栈仍然只需要编辑 [profile.yml](profile.yml)。
+- [生成逻辑](.github/grove/update.py) 与 [月度森林绘制](.github/grove/trees.py) 分开维护。首页不包含预览的模拟开关和示例数据。
+
+## 神秘宝箱
+
+宝箱里的宝物跟随 **Forest seasons** 的季节选项。春天是樱花信笺，夏天是萤火小灯，秋天是枫叶书签，冬天是初雪结晶。选择自动季节后，每年 3、6、9、12 月初与横幅一起换季。访客点开即可看到当季动画，再点一次就能收起。投喂入口独立保留。
+
+如要修改宝物，编辑 [.github/forest.py](.github/forest.py) 的 `TREASURES`，在安装了 `.github/profile/requirements.txt` 所列依赖的环境运行 `python .github/grove/artwork.py`，把生成的 `assets/treasure` 一并提交。

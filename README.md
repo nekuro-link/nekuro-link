@@ -11,6 +11,31 @@
 
 <!-- Pixel lettering: Fusion Pixel Font (https://github.com/TakWolf/fusion-pixel-font), SIL OFL 1.1. -->
 
+<!-- grove -->
+<picture>
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/grove/night-sm.svg?v=c8d79083f2e0">
+  <source media="(max-width: 767px)" srcset="assets/grove/day-sm.svg?v=b9b85028cf47">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/grove/night.svg?v=064ee4e14eaa">
+  <img width="100%" src="assets/grove/day.svg?v=0d3af5eaa305" alt="像素成就已解锁 3 / 6。初入森林、月下旅人、黑猫之友。贡献森林">
+</picture>
+<picture>
+  <source media="(max-width: 767px)" srcset="assets/grove/forest-sm.gif?v=6fb8fa5dcdcc">
+  <img width="100%" src="assets/grove/forest.gif?v=6a456261ea96" alt="2026 年共 9 次贡献。12月 9 次">
+</picture>
+<!-- /grove -->
+
+<details>
+<summary><picture><img width="24" alt="" src="assets/treasure/box.svg"></picture> 打开神秘宝箱</summary>
+
+<!-- treasure -->
+<picture>
+  <source media="(max-width: 767px)" srcset="assets/treasure/winter-sm.svg">
+  <img width="100%" src="assets/treasure/winter.svg" alt="初雪结晶。第一片落在红围巾上的雪，留给你了。">
+</picture>
+<!-- /treasure -->
+
+</details>
+
 <details>
 <summary>🐟 喂黑猫一条小鱼干</summary>
 

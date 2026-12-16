@@ -1,4 +1,4 @@
-"""Select the seasonal banner in Beijing time. Only the marked README image changes."""
+"""Select the seasonal banner in Beijing time. Keep the treasure in sync with the calendar."""
 from datetime import date, datetime, timezone, timedelta
 from hashlib import sha256
 from pathlib import Path
@@ -8,6 +8,13 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 BEIJING = timezone(timedelta(hours=8))
 SEASONS = ('winter', 'spring', 'summer', 'autumn')
+# Title, message and accent in the seasonal treasure illustration.
+TREASURES = {
+    'spring': ('樱花信笺', '花瓣背面，是黑猫按下的一枚爪印。', 'ffb9ce'),
+    'summer': ('萤火小灯', '瓶子里藏着夏夜的第一缕微光。', 'a7ed9f'),
+    'autumn': ('枫叶书签', '黑猫把秋天夹进了你的飞行日志。', 'ffba6c'),
+    'winter': ('初雪结晶', '第一片落在红围巾上的雪，留给你了。', '9ae5ff'),
+}
 FOX_PERCENT = 15
 METEOR_PERCENT = 5
 # First day of the first lunar month, from the Hong Kong Observatory tables.
@@ -64,10 +71,14 @@ def routine(local):
     return 'meteor' if lucky(day, 'meteor', METEOR_PERCENT) else 'night'
 
 
+def season_at(now):
+    return SEASONS[(now.astimezone(BEIJING).month % 12) // 3]
+
+
 def select(now, season='auto', phase='auto'):
     local = now.astimezone(BEIJING)
     if season == 'auto':
-        season = SEASONS[(local.month % 12) // 3]
+        season = season_at(local)
     if phase == 'auto':
         phase = routine(local)
     if season not in SEASONS or phase not in SCENES:
@@ -91,7 +102,9 @@ def describe(name):
 
 
 def switch(season='auto', phase='auto'):
-    name = select(datetime.now(BEIJING), season, phase)
+    now = datetime.now(BEIJING)
+    season = season_at(now) if season == 'auto' else season
+    name = select(now, season, phase)
     if not (ROOT / 'assets' / (name + '.gif')).is_file():
         raise FileNotFoundError(name)
     path = ROOT / 'README.md'
@@ -102,6 +115,21 @@ def switch(season='auto', phase='auto'):
     )
     if count != 1:
         raise RuntimeError('Expected one marked banner in README.md')
+    # The rain and festival scenes may override the banner, not the calendar.
+    for suffix in ('.svg', '-sm.svg'):
+        if not (ROOT / 'assets' / 'treasure' / (season + suffix)).is_file():
+            raise FileNotFoundError(season + suffix)
+    prize, message, _ = TREASURES[season]
+    card = (
+        '<!-- treasure -->\n<picture>\n'
+        f'  <source media="(max-width: 767px)" srcset="assets/treasure/{season}-sm.svg">\n'
+        f'  <img width="100%" src="assets/treasure/{season}.svg" alt="{prize}。{message}">\n'
+        '</picture>\n<!-- /treasure -->'
+    )
+    updated, count = re.subn(rb'<!-- treasure -->.*?<!-- /treasure -->',
+                             lambda _: card.encode(), updated, flags=re.S)
+    if count != 1:
+        raise RuntimeError('Expected one seasonal treasure in README.md')
     if updated != text:
         path.write_bytes(updated)
     print(name, 'changed' if updated != text else 'unchanged')
