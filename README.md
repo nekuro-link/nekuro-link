@@ -1,5 +1,5 @@
 <!-- forest -->
-<img src="assets/winter-night.gif" width="100%" alt="林间小路旁，系着红围巾的黑猫坐在青苔石上。">
+<img src="assets/winter-sleep.gif" width="100%" alt="冬日森林里，黑猫蜷在灯笼旁睡着了。">
 
 <picture>
   <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/profile/night-sm.svg?v=3af03555a30d">
