@@ -1,0 +1,31 @@
+# 只改这个文件即可。内容会公开展示，请勿填写隐私信息或密钥。
+# 用空格缩进，保留每行开头的短横线。保存到 main 后会自动更新。
+name: "Nekuro"
+
+# 每一项另起一行，长句会自动换行。
+intro:
+  - "我是一名喜欢折腾无人机的学生。"
+  - "想让它知道自己在哪儿，也能看懂眼前的世界。"
+
+# 复制一整组即可添加项目。icon 可省略，支持 map、camera、monitor、book、bag。
+projects:
+  - title: "无人机定位"
+    icon: map
+    description: "通过 ROS 将 FAST-LIO2 的里程计数据转发给 PX4。"
+
+  - title: "视觉跟踪"
+    icon: camera
+    description: "根据指令选择目标，用 YOLOv8s 和 BoT-SORT 跟踪并联动云台。"
+
+  - title: "地面站"
+    icon: monitor
+    description: "用 Qt 集中查看飞行状态、相机画面和 ROS 话题。"
+
+# 每行一项，顺序就是显示顺序。其他技术自动使用首字徽章。
+skills:
+  - "C++"
+  - "Python"
+  - "Linux"
+  - "ROS"
+  - "Qt"
+  - "PX4"
