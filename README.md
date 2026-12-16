@@ -10,3 +10,15 @@
 </picture>
 
 <!-- Pixel lettering: Fusion Pixel Font (https://github.com/TakWolf/fusion-pixel-font), SIL OFL 1.1. -->
+
+<details>
+<summary>🐟 喂黑猫一条小鱼干</summary>
+
+<picture>
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/treat/night-sm.svg">
+  <source media="(max-width: 767px)" srcset="assets/treat/day-sm.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/treat/night.svg">
+  <img width="100%" src="assets/treat/day.svg" alt="黑猫抱紧小鱼干，眯起眼睛，头顶飘起爱心。喵呜，谢谢你的小鱼干！">
+</picture>
+
+</details>
