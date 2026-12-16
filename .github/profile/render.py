@@ -1,6 +1,8 @@
 """Render both themes and both screen sizes from the public profile.yml."""
 
 from pathlib import Path
+import base64
+import json
 import hashlib
 import html
 import random
@@ -278,16 +280,242 @@ def cat(x, y, z):
     end()
 
 
+# Local 24 × 24 silhouettes keep new skills independent of external image hosts.
+def icon_key(value):
+    return re.sub(
+        r"[\s_./-]+", "", value.casefold().replace("+", "plus").replace("#", "sharp")
+    )
+
+
+HANDMADE = {icon_key(k): k for k in ("C++", "Python", "Linux", "ROS", "Qt", "PX4")}
+BRANDS = json.loads((HERE / "icons/brands.json").read_text(encoding="utf8"))
+LOOKUP = {icon_key(v[0]): k for k, v in BRANDS.items()}
+LOOKUP.update({icon_key(k): k for k in BRANDS})
+ALIASES = {
+    "docker": "@docker",
+    "csharp": "@csharp",
+    "matlab": "@matlab",
+    "vscode": "@vscode",
+    "visualstudiocode": "@vscode",
+    "java": "@java",
+    "gazebosim": "@cube",
+    "pcl": "@radar",
+    "orbslam": "@radar",
+    "orbslam3": "@radar",
+    "pointlio": "@radar",
+    "无人机": "@drone",
+    "rk3588": "@chip",
+    "cpp": "cplusplus",
+    "py": "python",
+    "opencvpython": "opencv",
+    "cv2": "opencv",
+    "ros1": "ros",
+    "ros2": "ros",
+    "rosnoetic": "ros",
+    "ros2humble": "ros",
+    "ros2jazzy": "ros",
+    "qt5": "qt",
+    "qt6": "qt",
+    "js": "javascript",
+    "ts": "typescript",
+    "node": "nodedotjs",
+    "vue": "vuedotjs",
+    "reactjs": "react",
+    "rpi": "raspberrypi",
+    "cuda": "nvidia",
+    "tensorrt": "nvidia",
+    "jetson": "nvidia",
+    "jetsonnano": "nvidia",
+    "esp32": "espressif",
+    "esp8266": "espressif",
+    "espidf": "espressif",
+    "stm32": "@chip",
+    "freertos": "@chip",
+    "mcu": "@chip",
+    "嵌入式": "@chip",
+    "gazebo": "@cube",
+    "rviz": "@cube",
+    "rviz2": "@cube",
+    "slam": "@radar",
+    "lidar": "@radar",
+    "fastlio": "@radar",
+    "fastlio2": "@radar",
+    "激光雷达": "@radar",
+    "mavros": "@drone",
+    "mavlink": "@drone",
+}
+
+
+def match_icon(name):
+    k = icon_key(name)
+    if re.fullmatch(r"stm32[a-z0-9]+", k):
+        return "@chip"
+    if re.fullmatch(r"yolov?\d+[nslmx]?", k):
+        return "yolo"
+    if re.fullmatch(r"python[23]\d*|cpp\d+|cplusplus\d+|opencv\d+|qt[56]\d+", k):
+        k = re.sub(r"\d+$", "", k)
+    k = ALIASES.get(k, k)
+    if k.startswith("@") and k in ALIASES.values():
+        return k
+    if k in HANDMADE:
+        return HANDMADE[k]
+    return LOOKUP.get(k, "@robot")
+
+
+def tint(color, other, percent):
+    return "".join(
+        f"{(a * (100 - percent) + b * percent) // 100:02x}"
+        for a, b in zip(bytes.fromhex(color), bytes.fromhex(other))
+    )
+
+
+def brand_icon(key):
+    _, color, bits = BRANDS[key]
+    raw = base64.b64decode(bits, validate=True)
+
+    def shade(color):
+        r, g, b = bytes.fromhex(color)
+        return (r * 2126 + g * 7152 + b * 722) / 10000
+
+    def visible(c):
+        if dark and shade(c) < 135:
+            return tint(c, "ffffff", round(100 * (140 - shade(c)) / (255 - shade(c))))
+        if not dark and shade(c) > 142:
+            return tint(c, "000000", round(100 * (1 - 142 / shade(c))))
+        return c
+
+    color = {"docker": "2596eb", "yolo": "815add", "ultralytics": "815add"}.get(
+        key, color
+    )
+    # Draw each contiguous band as a single path. No third-party XML in the output.
+    paths = {}
+    for y in range(24):
+        row = int.from_bytes(raw[y * 3 : y * 3 + 3], "big")
+        for run in re.finditer("1+", f"{row:024b}"):
+            x = run.start()
+            c = color
+            if key == "opencv":
+                c = "f34649" if y < 11 else ("52c759" if x < 12 else "417ff5")
+            c = visible(c)
+            if y < 7:
+                c = tint(c, "ffffff", 15)
+            elif y > 16:
+                c = tint(c, "000000", 12)
+            paths.setdefault(c, []).append(f"M{x} {y}h{len(run[0])}v1H{x}Z")
+    for c, commands in paths.items():
+        put(f'<path fill="#{c}" d="{"".join(commands)}"/>')
+
+
+def themed_icon(key, name):
+    if key == "@docker":
+        for line, count in enumerate([1, 3, 5]):
+            for col in range(count):
+                x = [9, 5, 1][line] + 4 * col
+                rect(x, 2 + line * 3, 3, 2, "52bdfa" if line != 1 else "218fd6")
+        pix(1, 11, 18, 7, "178ed5", 2)
+        pix(3, 14, 13, 6, "178ed5", 2)
+        rect(5, 18, 8, 2, "196fae")
+        rect(2, 12, 15, 1, "55c9ff")
+        rect(6, 14, 2, 2, "ffffff")
+        rect(17, 10, 4, 3, "218fd6")
+        rect(18, 7, 2, 4, "218fd6")
+        rect(20, 9, 4, 2, "218fd6")
+        rect(20, 11, 2, 1, "218fd6")
+    elif key == "@matlab":
+        for x in range(23):
+            y = round(15 - 6 * x / 13) if x < 13 else round(3 + (x - 16) ** 2 * 0.36)
+            h = round(15 + 7 * x / 22)
+            if x < 13:
+                y -= max(0, x - 9)
+            y = min(h - 1, y)
+            rect(x, y, 1, h - y, "347dbb" if x < 10 else "c83a22")
+            rect(x, y, 1, max(1, (h - y) // 2), "4abede" if x < 10 else "fe9623")
+            if x > 11:
+                rect(x, y, 1, 2, "ffd462")
+    elif key == "@csharp":
+        for a in range(24):
+            n = min(11, 2 + min(a, 23 - a) * 2)
+            rect(12 - n, a, n * 2, 1, "a768cd" if a < 12 else "783cad")
+        word(12, 16, "C#", "ffffff", 1.22, True)
+    elif key == "@vscode":
+        for i in range(17):
+            rect(1 + i, 4 + round(i * 0.75), 3, 4, "1574b3")
+            rect(1 + i, 16 - round(i * 0.83), 3, 4, "31a8ea")
+        for j in range(6):
+            rect(17 + j, 1 + j // 2, 1, 22 - j, "3ebaff")
+    elif key == "@java":
+        for x, y, w in [(3, 12, 14), (4, 14, 12), (6, 16, 8), (5, 19, 12), (2, 21, 18)]:
+            rect(x, y, w, 1, "4391d5")
+        rect(17, 12, 3, 3, "4391d5")
+        for i in range(10):
+            rect(round(10 + 2 * math.sin(0.65 * i)), i + 1, 2, 1, "f27131")
+            if i > 4:
+                rect(round(14 + math.sin(i)), i, 2, 1, "f49c43")
+    elif key == "@chip":
+        for i in range(4, 22, 3):
+            rect(i, 0, 1, 24, "9caeba")
+            rect(0, i, 24, 1, "9caeba")
+        pix(3, 3, 18, 18, "4e7089", 1)
+        pix(4, 4, 16, 16, "192e49", 1)
+        rect(5, 5, 14, 1, "385874")
+        rect(6, 17, 2, 2, "ffc972")
+        if icon_key(name).startswith("stm32"):
+            word(12, 15, "32", "adf3ff", 1, True)
+        else:
+            pix(8, 8, 8, 8, "52c6b7", 1)
+            rect(9, 9, 6, 2, "8ce2d8")
+    elif key == "@radar":
+        for r in (10, 6, 2):
+            for i in range(90):
+                a = i * math.tau / 90
+                rect(
+                    round(11 + r * math.cos(a)),
+                    round(12 + r * math.sin(a)),
+                    1,
+                    1,
+                    "47b69a",
+                )
+        for i in range(10):
+            rect(11 + i, 12 - i, 2, 2, "92f3be" if dark else "146f5d")
+        rect(4, 8, 3, 3, "ff9160")
+        rect(15, 17, 2, 2, "ffbd51")
+    elif key == "@cube":
+        put('<polygon points="2,6 12,1 22,6 12,11" fill="#ffbd53"/>')
+        put('<polygon points="2,8 11,13 11,23 2,18" fill="#ed773e"/>')
+        put('<polygon points="13,13 22,8 22,18 13,23" fill="#aa5130"/>')
+    elif key == "@drone":
+        for i in range(7):
+            for j in (1, -1):
+                for k in (1, -1):
+                    rect(11 + j * i, 11 + k * i, 2, 2, fg)
+        for x in (1, 16):
+            for y in (1, 16):
+                pix(x, y, 7, 7, "6cadd3", 2)
+                pix(x + 1, y + 1, 5, 5, slot, 1)
+                rect(x + 3, y + 3, 1, 1, "f36945")
+        pix(8, 7, 8, 10, "e7753a", 2)
+    else:
+        # Unknown names always get a stable, non-letter sprite.
+        seed = hashlib.sha256(icon_key(name).encode()).digest()
+        tone = ["5caad6", "b283d3", "4dbdac", "ed8e51", "d86776", "88bd55"][seed[0] % 6]
+        eye = ["ffdb71", "a4f4f4", "faf4de", "a3fa9f"][seed[1] % 4]
+        rect(11, 3, 2, 4, "738b9b")
+        pix(9, 0, 6, 5, tone, 1)
+        pix(0, 11, 24, 6, tone, 1)
+        pix(2, 6, 20, 15, tint(tone, "000000", 22), 3)
+        pix(3, 6, 18, 13, tone, 2)
+        rect(6, 6, 12, 1, tint(tone, "ffffff", 50))
+        pix(5, 9, 14, 8, "142339", 2)
+        for x in (8, 14):
+            rect(x, 11, 2, 2 + seed[2] % 3, eye)
+        for x in (6, 11, 16):
+            rect(x, 20, 2, 3, "87a4b6")
+
+
 def mark(s, x, y, z):
     group(x, y, z)
-    s = next(
-        (
-            name
-            for name in ["C++", "Python", "Linux", "ROS", "Qt", "PX4"]
-            if name.lower() == s.lower()
-        ),
-        s,
-    )
+    label = s
+    s = match_icon(s)
     if s == "C++":
         for a in range(24):
             n = min(10, 2 + min(a, 23 - a) * 2)
@@ -361,12 +589,10 @@ def mark(s, x, y, z):
                 rect(11 + j * i, 11 + i, 2, 2, fg)
         pix(9, 7, 6, 10, "ef7951", 1)
         rect(11, 7, 2, 3, "ffda8e")
+    elif s in BRANDS:
+        brand_icon(s)
     else:
-        pix(1, 1, 22, 22, "275a69", 4)
-        pix(3, 3, 18, 18, "3d8485", 3)
-        rect(6, 3, 12, 1, "99d7be")
-        letter = s[0].upper() if s[0].isascii() else s[0]
-        word(12, 18, letter, "fff5d3", 1.22, True)
+        themed_icon(s, label)
     end()
 
 
@@ -656,8 +882,16 @@ rrrrrrrrs
                 pix(x + m, t + m, 119 - 2 * m, k - 8, c, 5 - m)
             rect(x + 6, t + 3, 107, 2, "263b52" if dark else "fffdf5")
             rect(x + 7, t + 95, 105, 3, "0e192c" if dark else "ecdcbc")
-            mark(n, x + 35, t + 11, 2)
-            word(x + 59, t + 84, n, fg, fit(n, 1.68, 106, 1.0, "skills"), True)
+            if units(n) <= 106:
+                mark(n, x + 35, t + 11, 2)
+                word(x + 59, t + 84, n, fg, fit(n, 1.68, 106, 1.0, "skills"), True)
+            else:
+                lines = wrap(n, 1.15, 106)
+                if len(lines) > 2:
+                    raise ValueError(f"skills 中的 {n} 太长，请用更短的名称。")
+                mark(n, x + 35, t + 8, 2)
+                for j, part in enumerate(lines):
+                    word(x + 59, t + 71 + j * 17, part, fg, 1.15, True)
         height = t + 104
     anim = "<style>@keyframes blink{0%,63%,67%,100%{transform:scaleY(1)}65%{transform:scaleY(.13)}}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}@keyframes shine{0%,100%{opacity:1}50%{opacity:.22}}@media(prefers-reduced-motion:reduce){g{animation:none!important}}</style>"
     data = (

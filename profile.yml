@@ -21,7 +21,7 @@ projects:
     icon: monitor
     description: "用 Qt 集中查看飞行状态、相机画面和 ROS 话题。"
 
-# 每行一项，顺序就是显示顺序。其他技术自动使用首字徽章。
+# 每行一项，顺序就是显示顺序。只写技术名称，图标会自动匹配。
 skills:
   - "C++"
   - "Python"
