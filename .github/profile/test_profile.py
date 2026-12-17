@@ -15,10 +15,19 @@ class ProfileTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "assets/profile").mkdir(parents=True)
-            for name in ("README.md", "README.en.md"):
+            (root / ".github/profile").mkdir(parents=True)
+            for name in (
+                "README.md",
+                "README.en.md",
+                ".github/profile/translations.json",
+            ):
                 (root / name).write_bytes((r.ROOT / name).read_bytes())
             config = (r.ROOT / "profile.yml").read_text()
-            (root / "profile.yml").write_text(config + '\n  - "OpenCV"\n')
+            config = r.yaml.safe_load(config)
+            config["skills"].append("OpenCV")
+            (root / "profile.yml").write_text(
+                r.yaml.safe_dump(config, allow_unicode=True)
+            )
             with patch.object(r, "ROOT", root):
                 for en in (False, True):
                     r.publish(en)
@@ -28,7 +37,7 @@ class ProfileTests(unittest.TestCase):
                     self.assertIn("en1.svg" if en else "zh1.svg", md)
                     self.assertIn('href="https://github.com/nekuro-link"', md)
                     self.assertIn('/main/README.en.md"', md)
-                    self.assertIn(r.load_config(en)["intro"][0], md)
+                    self.assertIn(r.html.escape(r.load_config(en)["intro"][0]), md)
                     for section in ("profile", "grove", "field", "treat"):
                         tag = next(
                             t

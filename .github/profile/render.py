@@ -62,9 +62,7 @@ def load_config(en=False):
     cfg = yaml.load(
         (ROOT / "profile.yml").read_text(encoding="utf8"), Loader=ProfileLoader
     )
-    fields(cfg, ["name", "intro", "intro_en", "projects", "skills"], "profile.yml")
-    if en:
-        cfg["intro"] = cfg.get("intro_en", cfg.get("intro"))
+    fields(cfg, ["name", "intro", "projects", "skills"], "profile.yml")
     cfg["name"] = text(cfg.get("name"), "name")
     if isinstance(cfg.get("intro"), str):
         cfg["intro"] = cfg["intro"].strip().splitlines()
@@ -78,11 +76,7 @@ def load_config(en=False):
     records = []
     for i, p in enumerate(cfg["projects"], 1):
         key = f"projects 第 {i} 项"
-        fields(p, ["title", "icon", "description", "title_en", "description_en"], key)
-        if en:
-            for field in ("title", "description"):
-                if field + "_en" in p:
-                    p[field] = p[field + "_en"]
+        fields(p, ["title", "icon", "description"], key)
         ic = text(p.get("icon", "book"), key + ".icon")
         if ic not in ICONS:
             raise ValueError(f"{key}.icon 请使用 map、camera、monitor、book 或 bag。")
@@ -94,6 +88,10 @@ def load_config(en=False):
             )
         )
     cfg["projects"] = records
+    if en:
+        from translate import english, read_cache
+
+        cfg = english(cfg, read_cache(ROOT))
     return cfg
 
 
