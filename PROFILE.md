@@ -53,8 +53,16 @@
 想提前看某个场景，打开 **Forest seasons → Run workflow**，在 main 分支选季节和场景，运行后会暂时更换公开主页横幅。两个选项都选 `auto` 可以立即恢复作息，也可等待下次定时运行。
 
 - `wake` 伸懒腰、`nap` 午睡、`guest` 狐狸、`play` 扑蝶或接雪花、`meteor` 流星、`sleep` 熟睡、`feed` 小鱼干。
-- `dawn`、`day`、`dusk`、`night` 为原版四个时段。`fest` 固定为冬夜烟花，`rain` 固定为原版雨景。
+- `dawn`、`day`、`dusk`、`night` 为四个时段的常规姿势。`fest` 固定为冬夜烟花，`rain` 展示所选季节的雨景。
 - 要调概率，修改 [.github/forest.py](.github/forest.py) 的 `FOX_PERCENT` 或 `METEOR_PERCENT`，取值 0 到 100。春节日期表依据[香港天文台公历与农历对照表](https://www.hko.gov.hk/en/gts/time/conversion.htm)整理，已包含到 2050 年。之后可继续补充 `NEW_YEAR`。
+
+## 天气、月相与林中访客
+
+[Forest seasons](https://github.com/nekuro-link/nekuro-link/actions/workflows/forest.yml) 同时负责天气和图鉴。横幅按季节、北京时间日期和时段模拟晴朗、阴天、薄雾、细雨、雷雨或飘雪。冬季以雪代雨，雷雨仅在夏季自动出现。不获取地理位置和当地气象信息。
+
+- [Astronomy Engine](https://github.com/cosinekitty/astronomy) 计算当日北京时间 21 点的月相和月面照亮比例，夜景按盈亏绘制月亮。午夜和作息切换时刷新。日期、月亮朝向与亮度用于像素画，未模拟所在地的月出月落。
+- 动物图鉴和四季收藏是主页的公开记录。每次发布时点亮当时的访客与季节宝物，保存在 [record.json](assets/field/record.json)。手动切换场景也会计入，换季后不清空。无需访客操作，不记录任何个人浏览历史。
+- [场景生成器](.github/field/publish.py) 只更新横幅、图鉴、收藏及宝箱。生成的 SVG 放在 [assets/field](assets/field)，没有新增脚本交互。原来的投喂和宝箱仍可独立展开。
 
 ## 贡献森林与像素成就
 

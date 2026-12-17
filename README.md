@@ -1,5 +1,6 @@
 <!-- forest -->
-<img src="assets/winter-day.gif" width="100%" alt="冬日森林里，黑猫坐在石头上，望着林间小路。">
+<p><img src="assets/field/banner.svg?v=c2c31e426130" width="100%" alt="黑猫趴在石头上打盹。"><br><sub>冬季 · 白天 · 飘雪　　上弦月 53.2%　　林中访客 · 雪兔</sub></p>
+<!-- /forest -->
 
 <picture>
   <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/profile/night-sm.svg?v=4bc30c3d510d">
@@ -23,6 +24,15 @@
   <img width="100%" src="assets/grove/forest.gif?v=6a456261ea96" alt="2026 年共 9 次贡献。12月 9 次">
 </picture>
 <!-- /grove -->
+
+<!-- field -->
+<picture>
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/field/night-sm.svg?v=b17708e56a97">
+  <source media="(max-width: 767px)" srcset="assets/field/day-sm.svg?v=c0d809b2855b">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/field/night.svg?v=8991f2b6d583">
+  <img width="100%" src="assets/field/day.svg?v=a6900473b768" alt="动物图鉴已遇见雪兔。它在雪地里跳了两下，留下一串梅花脚印。四季收藏已收录初雪结晶。">
+</picture>
+<!-- /field -->
 
 <details>
 <summary><picture><img width="24" alt="" src="assets/treasure/box.svg"></picture> 打开神秘宝箱</summary>

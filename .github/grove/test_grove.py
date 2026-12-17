@@ -1,10 +1,6 @@
 import unittest
 from datetime import date, datetime, timedelta
 from unittest.mock import patch
-from tempfile import TemporaryDirectory
-from pathlib import Path
-from contextlib import redirect_stdout
-from io import StringIO
 import update as u
 from artwork import forest
 
@@ -63,29 +59,12 @@ class GroveTests(unittest.TestCase):
             self.assertEqual(forest.season_at(at), season)
             self.assertNotEqual(forest.season_at(at - timedelta(seconds=1)), season)
         original = (u.ROOT / "README.md").read_text()
-        with (
-            TemporaryDirectory() as folder,
-            patch.object(forest, "ROOT", Path(folder)),
-            redirect_stdout(StringIO()),
-        ):
-            (Path(folder) / "assets").symlink_to(
-                u.ROOT / "assets", target_is_directory=True
-            )
-            md = Path(folder) / "README.md"
-            md.write_text(original)
-            for season in forest.SEASONS:
-                forest.switch(season, "rain")
-                updated = md.read_text()
-                self.assertIn(f"assets/treasure/{season}-sm.svg", updated)
-                self.assertIn(f"assets/treasure/{season}.svg", updated)
-                self.assertEqual(
-                    updated.split("<!-- treasure -->")[0].splitlines()[2:],
-                    original.split("<!-- treasure -->")[0].splitlines()[2:],
-                )
-                self.assertEqual(
-                    updated.split("<!-- /treasure -->")[1],
-                    original.split("<!-- /treasure -->")[1],
-                )
+        for season in forest.SEASONS:
+            updated = forest.treasure_card(original, season)
+            self.assertIn(f"assets/treasure/{season}-sm.svg", updated)
+            self.assertIn(f"assets/treasure/{season}.svg", updated)
+            for i, marker in enumerate(("<!-- treasure -->", "<!-- /treasure -->")):
+                self.assertEqual(updated.split(marker)[i], original.split(marker)[i])
 
 
 if __name__ == "__main__":
