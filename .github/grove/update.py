@@ -1,12 +1,13 @@
 """Refresh the public activity panel. Run with the repository's GitHub Actions token."""
 
+from calendar import month_name
 from datetime import date, datetime, timedelta, timezone
 from hashlib import sha256
 import json
 import os
 import re
 import subprocess
-from artwork import ROOT, BADGES, shelf, forest
+from artwork import ROOT, BADGES, BADGES_EN, shelf, forest
 import trees
 
 DEST = ROOT / "assets/grove"
@@ -141,33 +142,56 @@ def publish(login, year, days):
     earned = unlock(previous, repos, night, cat, monthly, streak)
     state.write_text(json.dumps(earned) + "\n")
 
+    for mobile in (False, True):
+        size = "-sm" if mobile else ""
+        trees.draw(monthly, year, DEST / f"forest{size}.gif", mobile)
+    for en in (False, True):
+        render_panel(earned, year, monthly, en)
+
+
+def render_panel(earned, year, monthly, en):
+    path = ROOT / ("README.en.md" if en else "README.md")
+    md = path.read_text()
+    prefix = "en-" if en else ""
+
     def url(name):
+        if name.endswith(".svg"):
+            name = prefix + name
         version = sha256((DEST / name).read_bytes()).hexdigest()[:12]
         return f"assets/grove/{name}?v={version}"
 
-    for mobile in [False, True]:
+    for mobile in (False, True):
         size = "-sm" if mobile else ""
-        for theme in ["day", "night"]:
+        for theme in ("day", "night"):
             shelf(
-                DEST / f"{theme}{size}.svg",
+                DEST / f"{prefix}{theme}{size}.svg",
                 earned,
                 year,
                 sum(monthly),
                 theme == "night",
                 mobile,
+                en,
             )
-        trees.draw(monthly, year, DEST / f"forest{size}.gif", mobile)
-    names = "、".join(BADGES[k][0] for k in earned)
-    months = "，".join(
-        f"{i}月 {count} 次" for i, count in enumerate(monthly, 1) if count
-    )
-    forest_alt = f"{year} 年共 {sum(monthly)} 次贡献。" + months
+    if en:
+        names = ", ".join(BADGES_EN[k][0] for k in earned)
+        months = ", ".join(
+            f"{month_name[i]} ({count})" for i, count in enumerate(monthly, 1) if count
+        )
+        forest_alt = f"{sum(monthly)} contributions in {year}. " + months
+        badges = f"Pixel achievements unlocked {len(earned)} / 6. {names}. Contribution Forest"
+    else:
+        names = "、".join(BADGES[k][0] for k in earned)
+        months = "，".join(
+            f"{i}月 {count} 次" for i, count in enumerate(monthly, 1) if count
+        )
+        forest_alt = f"{year} 年共 {sum(monthly)} 次贡献。" + months
+        badges = f"像素成就已解锁 {len(earned)} / 6。{names}。贡献森林"
     block = f"""<!-- grove -->
 <picture>
   <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="{url("night-sm.svg")}">
   <source media="(max-width: 767px)" srcset="{url("day-sm.svg")}">
   <source media="(prefers-color-scheme: dark)" srcset="{url("night.svg")}">
-  <img width="100%" src="{url("day.svg")}" alt="像素成就已解锁 {len(earned)} / 6。{names}。贡献森林">
+  <img width="100%" src="{url("day.svg")}" alt="{badges}">
 </picture>
 <picture>
   <source media="(max-width: 767px)" srcset="{url("forest-sm.gif")}">

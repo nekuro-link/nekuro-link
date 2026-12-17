@@ -1,4 +1,6 @@
 import unittest
+from pathlib import Path
+import tempfile
 from datetime import date, datetime, timedelta
 from unittest.mock import patch
 import update as u
@@ -47,6 +49,32 @@ class GroveTests(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 u.calendar("test", date(2024, 1, 1), date(2024, 1, 2))
+
+    def test_bilingual_totals(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            dest = root / "assets/grove"
+            dest.mkdir(parents=True)
+            for name in ("README.md", "README.en.md"):
+                (root / name).write_bytes((u.ROOT / name).read_bytes())
+            with (
+                patch.object(u, "ROOT", root),
+                patch.object(u, "DEST", dest),
+                patch.object(
+                    u, "repositories", return_value=[{"size": 0, "stargazers_count": 1}]
+                ),
+            ):
+                u.publish("test", 2028, {date(2028, 1, 1): 123})
+            zh = (root / "README.md").read_text()
+            en = (root / "README.en.md").read_text()
+            self.assertIn("2028 年共 123 次贡献", zh)
+            self.assertIn("123 contributions in 2028", en)
+            self.assertIn("Stargazer", en)
+            self.assertIn("摘星者", zh)
+            self.assertIn("assets/grove/en-night-sm.svg", en)
+            self.assertEqual(
+                zh.split("forest.gif?v=")[1][:12], en.split("forest.gif?v=")[1][:12]
+            )
 
     def test_seasons_and_other_content(self):
         for month, season in [

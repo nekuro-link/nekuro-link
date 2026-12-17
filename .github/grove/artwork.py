@@ -9,8 +9,8 @@ from sprites import ART
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE.parent / "profile")]
-import forest
-import render as r
+import forest  # noqa: E402
+import render as r  # noqa: E402
 
 ROOT = forest.ROOT
 BADGES = {
@@ -20,6 +20,16 @@ BADGES = {
     "star": ("摘星者", "收获首颗星"),
     "week": ("七日同行", "连续贡献 7 天"),
     "hundred": ("森林守护", "年贡献 100 次"),
+}
+
+
+BADGES_EN = {
+    "first": ("Trailhead", "Public repo"),
+    "moon": ("Night Owl", "Late commit"),
+    "cat": ("Cat Friend", "Treats enabled"),
+    "star": ("Stargazer", "First star"),
+    "week": ("On a Roll", "7-day streak"),
+    "hundred": ("Guardian", "100 per year"),
 }
 
 
@@ -55,7 +65,7 @@ def icon(key, x, y, scale=2, grey=False):
     return anim
 
 
-def shelf(path, unlocked, year, total, dark, mobile):
+def shelf(path, unlocked, year, total, dark, mobile, en=False):
     begin()
     fg, sub, gold, edge, accent, bg = (
         ("f0f6fc", "a4bbcd", "ffda86", "364a5f", "6c8ca1", "0d1117")
@@ -66,16 +76,21 @@ def shelf(path, unlocked, year, total, dark, mobile):
 
     def heading(y, img, title, info):
         icon(img, 7, y)
-        r.word(48, y + 25, title, gold, 2, spacing=1)
+        width = r.word(48, y + 25, title, gold, 1.68 if mobile and en else 2, spacing=1)
+        edge_x = 62 + width if en else 172
         size = 1.4 if mobile else 1.5
         start = w - 34 - r.units(info) * size
         r.word(start, y + 23, info, sub, size)
-        r.rect(172, y + 17, start - 184, 2, edge)
+        r.rect(edge_x, y + 17, max(0, start - edge_x - 12), 2, edge)
         r.star(w - 15, y + 17, accent, 2)
 
-    heading(18, "cup", "像素成就", f"已解锁 {len(unlocked)} / 6")
+    if en:
+        heading(18, "cup", "Pixel Achievements", f"{len(unlocked)} / 6")
+    else:
+        heading(18, "cup", "像素成就", f"已解锁 {len(unlocked)} / 6")
     cols = 3 if mobile else 6
-    for i, (key, (label, desc)) in enumerate(BADGES.items()):
+    for i, key in enumerate(BADGES):
+        label, desc = (BADGES_EN if en else BADGES)[key]
         x = round(w * ((i % cols) + 0.5) / cols)
         y = 66 + (i // cols) * 141
         locked = key not in unlocked
@@ -90,17 +105,26 @@ def shelf(path, unlocked, year, total, dark, mobile):
         r.word(x, y + 92, label, sub if locked else fg, 1.55, True)
         r.word(x, y + 116, desc, sub, 1.25, True)
     y = 216 + (141 if mobile else 0)
-    heading(y, "tree", "贡献森林", f"{year} · {total} 次")
+    if en:
+        info = f"{year} · {total}"
+        if not mobile:
+            info += " contribution" if total == 1 else " contributions"
+        heading(y, "tree", "Contribution Forest", info)
+    else:
+        heading(y, "tree", "贡献森林", f"{year} · {total} 次")
     save(path, w, y + 43)
 
 
-def treasures():
+def treasures(en=False):
+    prefix = "en-" if en else ""
     dest = ROOT / "assets/treasure"
     dest.mkdir(parents=True, exist_ok=True)
     begin()
     icon("box", 0, 0, 1)
     save(dest / "box.svg", 38, 34)
     for i, (season, (title, msg, color)) in enumerate(forest.TREASURES.items()):
+        if en:
+            title, msg = forest.TREASURES_EN[season]
         for mobile in (True, False):
             begin()
             w, h = (400, 146) if mobile else (800, 172)
@@ -124,7 +148,9 @@ def treasures():
             r.word(
                 x,
                 39 if mobile else 54,
-                "春夏秋冬"[i] + "季限定 · 宝箱奖励",
+                season.title() + " treasure"
+                if en
+                else "春夏秋冬"[i] + "季限定 · 宝箱奖励",
                 "ffce77",
                 1.25 if mobile else 1.4,
                 spacing=1,
@@ -138,8 +164,14 @@ def treasures():
                     "cedff4",
                     1.32 if mobile else 1.5,
                 )
-            save(dest / (season + ("-sm" if mobile else "") + ".svg"), w, h, anim)
+            save(
+                dest / (prefix + season + ("-sm" if mobile else "") + ".svg"),
+                w,
+                h,
+                anim,
+            )
 
 
 if __name__ == "__main__":
     treasures()
+    treasures(en=True)

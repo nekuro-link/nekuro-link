@@ -58,11 +58,13 @@ def fields(value, keys, where):
             raise ValueError(f"{where} 中未知字段 {key!r}，可用字段为 {keys}")
 
 
-def load_config():
+def load_config(en=False):
     cfg = yaml.load(
         (ROOT / "profile.yml").read_text(encoding="utf8"), Loader=ProfileLoader
     )
-    fields(cfg, ["name", "intro", "projects", "skills"], "profile.yml")
+    fields(cfg, ["name", "intro", "intro_en", "projects", "skills"], "profile.yml")
+    if en:
+        cfg["intro"] = cfg.get("intro_en", cfg.get("intro"))
     cfg["name"] = text(cfg.get("name"), "name")
     if isinstance(cfg.get("intro"), str):
         cfg["intro"] = cfg["intro"].strip().splitlines()
@@ -76,7 +78,11 @@ def load_config():
     records = []
     for i, p in enumerate(cfg["projects"], 1):
         key = f"projects 第 {i} 项"
-        fields(p, ["title", "icon", "description"], key)
+        fields(p, ["title", "icon", "description", "title_en", "description_en"], key)
+        if en:
+            for field in ("title", "description"):
+                if field + "_en" in p:
+                    p[field] = p[field + "_en"]
         ic = text(p.get("icon", "book"), key + ".icon")
         if ic not in ICONS:
             raise ValueError(f"{key}.icon 请使用 map、camera、monitor、book 或 bag。")
@@ -706,7 +712,7 @@ def item(s, x, y, z):
     end()
 
 
-def make(config, theme, mobile=False):
+def make(config, theme, mobile=False, en=False):
     global out, glyphs, dark, slot, fg
     out = []
     glyphs = {}
@@ -727,7 +733,9 @@ def make(config, theme, mobile=False):
     intro = [
         line
         for txt in config["intro"]
-        for line in wrap(txt, size, 269 if mobile else 413)
+        for line in wrap(
+            txt, size, (232 if mobile else 380) if en else (269 if mobile else 413)
+        )
     ]
     h = (
         (164 + 24 * max(0, len(intro) - 3))
@@ -842,37 +850,39 @@ rrrrrrrrs
 
     def head(y, kind, title):
         item(kind, 7, y, 2)
-        word(48, y + 25, title, gold, 2, spacing=1)
-        rect(172, y + 17, w - 195, 2, edge)
+        width = word(48, y + 25, title, gold, 2, spacing=1)
+        start = 64 + width if en else 172
+        rect(start, y + 17, w - start - 23, 2, edge)
         star(w - 15, y + 17, muted, 2)
 
     y = h + 72
     if config["projects"]:
-        head(h + 21, "book", "探索日志")
+        head(h + 21, "book", "Adventure Log" if en else "探索日志")
         for ic, label, txt in config["projects"]:
             item(ic, 10, y, 1.8)
             if mobile:
                 word(51, y + 15, label, fg, fit(label, 1.41, 334, 1.1, "title"))
-                lines = wrap(txt, 1.25, 275)
+                lines = wrap(txt, 1.25, 332 if en else 275)
                 for j, line in enumerate(lines):
                     word(51, y + 38 + 20 * j, line, sub, 1.25)
                 y += 38 + 20 * len(lines)
             else:
-                titles = wrap(label, 1.67, 104)
-                lines = wrap(txt, 1.48, 602)
+                font_size, divider, left = (1.59, 194, 210) if en else (1.67, 163, 185)
+                titles = wrap(label, font_size, divider - 60 if en else 104)
+                lines = wrap(txt, 1.48, 582 if en else 602)
                 count = max(len(titles), len(lines))
                 for j, line in enumerate(titles):
-                    word(52, y + 21 + 25 * j, line, fg, 1.67)
-                rect(163, y + 8, 2, 16 + (count - 1) * 25, edge)
+                    word(52, y + 21 + 25 * j, line, fg, font_size)
+                rect(divider, y + 8, 2, 16 + (count - 1) * 25, edge)
                 for j, line in enumerate(lines):
-                    word(185, y + 21 + 25 * j, line, sub, 1.48)
+                    word(left, y + 21 + 25 * j, line, sub, 1.48)
                 y += 47 + 25 * (count - 1)
         yy = y + 10
     else:
         yy = h + 21
     height = yy
     if config["skills"]:
-        head(yy, "bag", "技术背包")
+        head(yy, "bag", "Tech Backpack" if en else "技术背包")
         y = yy + 60
         num = 3 if mobile else 6
         for i, n in enumerate(config["skills"]):
@@ -905,13 +915,14 @@ rrrrrrrrs
     return data
 
 
-def main():
-    config = load_config()
+def publish(en):
+    config = load_config(en)
+    prefix = "en-" if en else ""
     images = {}
     for theme in ("night", "day"):
         for mobile in (False, True):
-            images[theme + ("-sm" if mobile else "") + ".svg"] = make(
-                config, theme, mobile
+            images[prefix + theme + ("-sm" if mobile else "") + ".svg"] = make(
+                config, theme, mobile, en
             )
     # Include the rendered version in image URLs so a previous cached image is not reused.
     version = hashlib.sha256("".join(images.values()).encode()).hexdigest()[:12]
@@ -919,21 +930,24 @@ def main():
         [
             config["name"],
             *config["intro"],
-            *(f"{title}，{desc}" for _, title, desc in config["projects"]),
-            "、".join(config["skills"]),
+            *(
+                (f"{title} · {desc}" if en else f"{title}，{desc}")
+                for _, title, desc in config["projects"]
+            ),
+            (", " if en else "、").join(config["skills"]),
         ]
     ).strip()
-    readme = ROOT / "README.md"
+    readme = ROOT / ("README.en.md" if en else "README.md")
     md = readme.read_text(encoding="utf8")
     md, n = re.subn(
-        r'assets/profile/((?:night|day)(?:-sm)?\.svg)(?:\?v=[a-f0-9]+)?(?=")',
+        rf'assets/profile/({prefix}(?:night|day)(?:-sm)?\.svg)(?:\?v=[a-f0-9]+)?(?=")',
         lambda m: f"assets/profile/{m[1]}?v={version}",
         md,
     )
     if n != 5:
         raise ValueError("README.md 中的 picture 图片路径已变动，请检查。")
     md, n = re.subn(
-        r'(<img [^>]*src="assets/profile/day\.svg[^"]*" alt=")[^"]*(")',
+        rf'(<img [^>]*src="assets/profile/{prefix}day\.svg[^"]*" alt=")[^"]*(")',
         lambda m: m[1] + html.escape(alt) + m[2],
         md,
     )
@@ -943,13 +957,14 @@ def main():
         (ROOT / "assets/profile" / name).write_text(data, encoding="utf8")
     readme.write_text(md, encoding="utf8")
     print(
-        f"成功生成四个版本，包含 {len(config['projects'])} 个项目和 {len(config['skills'])} 项技术。"
+        f"{readme.name} 成功生成四个版本，包含 {len(config['projects'])} 个项目和 {len(config['skills'])} 项技术。"
     )
 
 
 if __name__ == "__main__":
     try:
-        main()
+        for en in (False, True):
+            publish(en)
     except (ValueError, yaml.YAMLError) as exc:
         print(f"profile.yml 配置错误\n{exc}", file=sys.stderr)
         sys.exit(1)

@@ -1,5 +1,11 @@
+<p align="center">
+  <a href="https://github.com/nekuro-link"><picture><source media="(max-width: 767px)" srcset="assets/sign/zh1-sm.svg"><img src="assets/sign/zh1.svg" alt="简体中文"></picture></a>
+  <picture><source media="(max-width: 767px)" srcset="assets/sign/earth-sm.svg"><img src="assets/sign/earth.svg" alt=""></picture>
+  <a href="https://github.com/nekuro-link/nekuro-link/blob/main/README.en.md"><picture><source media="(max-width: 767px)" srcset="assets/sign/en0-sm.svg"><img src="assets/sign/en0.svg" alt="English"></picture></a>
+</p>
+
 <!-- forest -->
-<p><img src="assets/field/banner.svg?v=c2c31e426130" width="100%" alt="黑猫趴在石头上打盹。"><br><sub>冬季 · 白天 · 飘雪　　上弦月 53.2%　　林中访客 · 雪兔</sub></p>
+<p><img src="assets/field/banner.svg?v=3741ff7e19ef" width="100%" alt="冬日森林里，黑猫坐在石头上，望着林间小路。"><br><sub>冬季 · 白天 · 飘雪　　上弦月 53.2%　　林中访客 · 雪兔</sub></p>
 <!-- /forest -->
 
 <picture>

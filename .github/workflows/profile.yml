@@ -30,13 +30,19 @@ jobs:
         run: python -m pip install -r .github/profile/requirements.txt
       - name: Render desktop and mobile images
         run: python .github/profile/render.py
+      - name: Verify both languages and theme selection
+        run: python .github/profile/test_profile.py
       - name: Publish only changed artwork and image descriptions
         run: |
-          git add -- README.md assets/profile/*.svg
+          git add -- README.md README.en.md assets/profile/*.svg
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Render pixel profile from profile.yml'
           # Preserve concurrent edits such as a forest banner change.
-          git pull --rebase origin main
-          git push origin HEAD:main
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$((attempt * 3))"
+          done
+          exit 1

@@ -20,6 +20,42 @@ ANIMALS = (
     "它在雪地里跳了两下，留下一串梅花脚印。",
     "它在晴朗的林间，给黑猫唱了一首歌。",
 )
+PETS_EN = ("Red Fox", "Squirrel", "Sika Deer", "Owl", "Snow Hare", "Bluebird")
+ANIMALS_EN = (
+    "The fox slips past the pines and waits for the cat to wake up.",
+    "It hid a pine cone in a tree, then forgot which one.",
+    "Two rows of tiny hoofprints appeared on the trail at dawn.",
+    "The owl listens for crickets while the cat sleeps.",
+    "Two hops left tiny paw prints in the snow.",
+    "The bluebird sang a song for the cat in the sunshine.",
+)
+WEATHER_EN = ("Clear", "Cloudy", "Mist", "Drizzle", "Thunderstorm", "Snow")
+PHASE_EN = ("Dawn", "Daytime", "Dusk", "Night")
+MOON_EN = {
+    "新月": "New moon",
+    "娥眉月": "Waxing crescent",
+    "上弦月": "First quarter",
+    "盈凸月": "Waxing gibbous",
+    "满月": "Full moon",
+    "亏凸月": "Waning gibbous",
+    "下弦月": "Last quarter",
+    "残月": "Waning crescent",
+}
+SCENES_EN = {
+    "dawn": "A black cat looks down a forest trail at dawn.",
+    "wake": "A black cat stretches in the morning light.",
+    "day": "A black cat watches the trail from a rock.",
+    "nap": "A black cat naps on a rock.",
+    "guest": "A fox tiptoes up to the sleeping cat.",
+    "dusk": "A black cat sits by a lantern at dusk.",
+    "play": "A black cat chases a butterfly at sunset.",
+    "night": "A black cat watches the night sky by a lantern.",
+    "meteor": "A shooting star streaks past the cat and its lantern.",
+    "sleep": "A black cat sleeps beside a lantern.",
+    "rain": "A black cat shelters under a leaf in the rain.",
+    "fest": "A black cat watches Lunar New Year fireworks in the snow.",
+    "feed": "A black cat hugs a fish as hearts float up.",
+}
 SEASONS = list(forest.TREASURES)
 
 
@@ -28,7 +64,9 @@ def html_asset(folder, name):
     return f"assets/field/{name}?v={sha256(path.read_bytes()).hexdigest()[:12]}"
 
 
-def panel(folder, season, pet, seen, kept, dark, mobile):
+def panel(folder, season, pet, seen, kept, dark, mobile, en=False):
+    pets = PETS_EN if en else sky.PETS
+    stories = ANIMALS_EN if en else ANIMALS
     artwork.begin()
     w = 400 if mobile else 800
     head, fg, sub, edge, box, accent = (
@@ -42,10 +80,11 @@ def panel(folder, season, pet, seen, kept, dark, mobile):
             r.put(sky.image(icon, 7, y, 32, 32))
         else:
             artwork.icon("box", 7, y + 3, 0.83)
-        r.word(48, y + 25, title, head, 2, spacing=1)
+        width = r.word(48, y + 25, title, head, 1.68 if en and mobile else 2, spacing=1)
+        edge_x = 62 + width if en else 172
         x = w - 34 - r.units(count) * 1.44
         r.word(x, y + 23, count, sub, 1.44)
-        r.rect(172, y + 17, x - 184, 2, edge)
+        r.rect(edge_x, y + 17, x - edge_x - 12, 2, edge)
         r.star(w - 15, y + 17, edge, 2)
 
     def card(x, y, width, h, label, active, lit):
@@ -56,7 +95,7 @@ def panel(folder, season, pet, seen, kept, dark, mobile):
             y + h - 12,
             label,
             head if active else fg if lit else sub,
-            1.35 if mobile else 1.54,
+            min(1.35 if mobile else 1.54, (width - 12) / r.units(label)),
             True,
         )
         if lit:
@@ -67,40 +106,66 @@ def panel(folder, season, pet, seen, kept, dark, mobile):
             r.put('<g opacity=".42" filter="url(#gray)">')
 
     def note(y, key, txt):
-        lines = r.wrap(txt, 1.35 if mobile else 1.5, w - 134)
+        left = 137 if en else 113
+        lines = r.wrap(txt, 1.35 if mobile else 1.5, w - left - (20 if en else 21))
         height = 25 + len(lines) * 22
         r.rect(4, y, w - 8, height, box)
         r.rect(4, y, 3, height, head)
-        r.word(19, y + height // 2 + 6, key, head, 1.55)
+        if en:
+            r.rect(117, y + 12, 2, height - 24, edge)
+        r.word(17 if en else 19, y + height // 2 + 6, key, head, 1.55)
         for j, t in enumerate(lines):
-            r.word(113, y + 30 + j * 22, t, fg, 1.35 if mobile else 1.5)
+            r.word(left, y + 30 + j * 22, t, fg, 1.35 if mobile else 1.5)
         return y + height
 
     r.put(
         '<defs><filter id="gray" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/></filter></defs>'
     )
-    heading(20, "动物图鉴", f"已遇见 {len(seen)} / 6", "paw")
+    heading(
+        20,
+        "Wildlife Journal" if en else "动物图鉴",
+        ("" if en else "已遇见 ") + f"{len(seen)} / 6",
+        "paw",
+    )
     for i, name in enumerate(sky.PETS):
         x = 6 + (i % 3 if mobile else i) * 134 - 1
         y = 68 + (i // 3) * 120 if mobile else 68
-        card(x, y, 121, 109, name, i == pet, name in seen)
+        card(x, y, 121, 109, pets[i], i == pet, name in seen)
         r.put(sky.image(f"icon{i}", x + 24, y + 2, 72, 72))
         if name not in seen:
             r.end()
-    bottom = note(309 if mobile else 189, sky.PETS[pet], ANIMALS[pet])
-    heading(bottom + 20, "四季收藏", f"已收录 {len(kept)} / 4", "box")
+    bottom = note(309 if mobile else 189, pets[pet], stories[pet])
+    heading(
+        bottom + 20,
+        "Seasonal Collection" if en else "四季收藏",
+        ("" if en else "已收录 ") + f"{len(kept)} / 4",
+        "box",
+    )
     for i, (s, (name, _, _)) in enumerate(forest.TREASURES.items()):
         x = 5 + (w // 4) * i
         y = bottom + 66
         width = w // 4 - 10
-        card(x, y, width, 100, name, s == season, s in kept)
+        card(
+            x,
+            y,
+            width,
+            100,
+            forest.TREASURES_EN[s][0] if en else name,
+            s == season,
+            s in kept,
+        )
         gem = (sky.ART / f"gem{i}.svg").read_text().split(">", 1)[1].split("</svg>")[0]
         r.group(x + width // 2 - 29, y + 7, 2)
         r.put(gem)
         r.end()
         if s not in kept:
             r.end()
-    dest = ("night" if dark else "day") + ("-sm" if mobile else "") + ".svg"
+    dest = (
+        ("en-" if en else "")
+        + ("night" if dark else "day")
+        + ("-sm" if mobile else "")
+        + ".svg"
+    )
     artwork.save(folder / dest, w, bottom + 171)
 
 
@@ -124,11 +189,9 @@ def build(root, now, season="auto", scene="auto"):
         season = "winter"
     scene = name.split("-")[-1]
     climate = sky.conditions(local, season, scene)
-    phase, weather, pet, (_, fraction, moon) = climate
+    pet = climate[2]
     folder = root / "assets/field"
     folder.mkdir(exist_ok=True, parents=True)
-    source = root / "README.md"
-    original = source.read_text()
     record = folder / "record.json"
     history = (
         json.loads(record.read_text())
@@ -148,31 +211,55 @@ def build(root, now, season="auto", scene="auto"):
         + "\n"
     )
     (folder / "banner.svg").write_text(sky.draw(season, scene, climate))
-    for mobile in (False, True):
-        for dark in (False, True):
-            panel(folder, season, pet, seen, kept, dark, mobile)
+    for en in (False, True):
+        source = root / ("README.en.md" if en else "README.md")
+        for mobile in (False, True):
+            for dark in (False, True):
+                panel(folder, season, pet, seen, kept, dark, mobile, en)
+        update_readme(source, folder, season, name, climate, seen, kept, en)
+
+
+def update_readme(source, folder, season, name, climate, seen, kept, en):
+    original = source.read_text()
+    scene = name.split("-")[-1]
+    phase, weather, pet, (_, fraction, moon) = climate
 
     def url(key):
-        return html_asset(folder, key + ".svg")
+        prefix = "en-" if en and key != "banner" else ""
+        return html_asset(folder, prefix + key + ".svg")
 
-    status = f"{'春夏秋冬'[SEASONS.index(season)]}季 · {sky.LABELS[phase]} · {sky.WEATHER[weather]}　　{moon} {fraction:.1%}　　林中访客 · {sky.PETS[pet]}"
-    alt = forest.describe(name)
-    if scene == "nap" and weather:
-        alt = "黑猫趴在石头上打盹。"
-    if weather in (3, 4) and scene in ("day", "dawn", "dusk"):
-        alt = forest.describe("rain")
-    if scene == "night" and moon == "新月":
-        alt = "黑猫在灯笼旁仰望星空。"
+    if en:
+        status = f"{season.title()} · {PHASE_EN[phase]} · {WEATHER_EN[weather]}　　{MOON_EN[moon]} · {fraction:.1%}　　Visitor · {PETS_EN[pet]}"
+        alt = SCENES_EN[scene]
+        if scene == "play" and season == "winter":
+            alt = "A black cat reaches for snowflakes at sunset."
+        if weather in (3, 4) and scene in ("day", "dawn", "dusk"):
+            alt = SCENES_EN["rain"]
+        animals = ", ".join(PETS_EN[i] for i, key in enumerate(sky.PETS) if key in seen)
+        prizes = ", ".join(forest.TREASURES_EN[s][0] for s in SEASONS if s in kept)
+        guide = f"Wildlife Journal. {animals}. {ANIMALS_EN[pet]} Seasonal Collection. {prizes}."
+    else:
+        status = f"{'春夏秋冬'[SEASONS.index(season)]}季 · {sky.LABELS[phase]} · {sky.WEATHER[weather]}　　{moon} {fraction:.1%}　　林中访客 · {sky.PETS[pet]}"
+        alt = forest.describe(name)
+        if scene == "nap" and weather:
+            alt = "黑猫趴在石头上打盹。"
+        if weather in (3, 4) and scene in ("day", "dawn", "dusk"):
+            alt = forest.describe("rain")
+        if scene == "night" and moon == "新月":
+            alt = "黑猫在灯笼旁仰望星空。"
+        animals = "、".join(sorted(seen))
+        prizes = "、".join(forest.TREASURES[s][0] for s in SEASONS if s in kept)
+        guide = f"动物图鉴已遇见{animals}。{ANIMALS[pet]}四季收藏已收录{prizes}。"
     banner = f'<p><img src="{url("banner")}" width="100%" alt="{alt}"><br><sub>{status}</sub></p>'
     md = replace(original, "forest", banner)
     album = f"""<picture>
   <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="{url("night-sm")}">
   <source media="(max-width: 767px)" srcset="{url("day-sm")}">
   <source media="(prefers-color-scheme: dark)" srcset="{url("night")}">
-  <img width="100%" src="{url("day")}" alt="动物图鉴已遇见{"、".join(sorted(seen))}。{ANIMALS[pet]}四季收藏已收录{"、".join(forest.TREASURES[s][0] for s in SEASONS if s in kept)}。">
+  <img width="100%" src="{url("day")}" alt="{guide}">
 </picture>"""
     md = replace(md, "field", album)
-    md = forest.treasure_card(md, season)
+    md = forest.treasure_card(md, season, en)
     if md != original:
         source.write_text(md)
     print(status, name)

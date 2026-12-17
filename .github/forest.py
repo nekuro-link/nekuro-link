@@ -14,6 +14,12 @@ TREASURES = {
     'autumn': ('枫叶书签', '黑猫把秋天夹进了你的飞行日志。', 'ffba6c'),
     'winter': ('初雪结晶', '第一片落在红围巾上的雪，留给你了。', '9ae5ff'),
 }
+TREASURES_EN = {
+    'spring': ('Petal Note', 'A tiny paw print hides behind the petals.'),
+    'summer': ('Firefly Lamp', 'A jar holds the first glow of a summer night.'),
+    'autumn': ('Maple Leaf', 'The cat tucked autumn into your flight log.'),
+    'winter': ('First Snow', 'The first snowflake on my red scarf is yours.'),
+}
 FOX_PERCENT = 15
 METEOR_PERCENT = 5
 # First day of the first lunar month, from the Hong Kong Observatory tables.
@@ -100,16 +106,18 @@ def describe(name):
     return f'{label}日森林里，{action}。'
 
 
-def treasure_card(text, season):
+def treasure_card(text, season, en=False):
+    key = ("en-" if en else "") + season
     # The rain and festival scenes may override the banner, not the calendar.
     for suffix in ('.svg', '-sm.svg'):
-        if not (ROOT / 'assets' / 'treasure' / (season + suffix)).is_file():
-            raise FileNotFoundError(season + suffix)
-    prize, message, _ = TREASURES[season]
+        if not (ROOT / 'assets' / 'treasure' / (key + suffix)).is_file():
+            raise FileNotFoundError(key + suffix)
+    prize, message = TREASURES_EN[season] if en else TREASURES[season][:2]
+    alt = prize + ('. ' if en else '。') + message
     card = (
         '<!-- treasure -->\n<picture>\n'
-        f'  <source media="(max-width: 767px)" srcset="assets/treasure/{season}-sm.svg">\n'
-        f'  <img width="100%" src="assets/treasure/{season}.svg" alt="{prize}。{message}">\n'
+        f'  <source media="(max-width: 767px)" srcset="assets/treasure/{key}-sm.svg">\n'
+        f'  <img width="100%" src="assets/treasure/{key}.svg" alt="{alt}">\n'
         '</picture>\n<!-- /treasure -->'
     )
     updated, count = re.subn(r'<!-- treasure -->.*?<!-- /treasure -->',

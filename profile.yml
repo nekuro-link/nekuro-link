@@ -7,19 +7,29 @@ intro:
   - "我是一名喜欢折腾无人机的技术宅。"
   - "想让它知道自己在哪儿，也能看懂眼前的世界。"
 
+# 英文版和中文版共用 name、skills 和项目图标。
+intro_en:
+  - "I tinker with drones to help them navigate and make sense of the world around them."
+
 # 复制一整组即可添加项目。icon 可省略，支持 map、camera、monitor、book、bag。
 projects:
   - title: "无人机定位"
     icon: map
     description: "通过 ROS 将 FAST-LIO2 的里程计数据转发给 PX4。"
+    title_en: "Localization"
+    description_en: "Relay FAST-LIO2 odometry to PX4 via ROS."
 
   - title: "视觉跟踪"
     icon: camera
     description: "根据指令选择目标，用 YOLOv8s 和 BoT-SORT 跟踪并联动云台。"
+    title_en: "Tracking"
+    description_en: "Track targets with YOLOv8s and BoT-SORT and aim the gimbal."
 
   - title: "地面站"
     icon: monitor
     description: "用 Qt 集中查看飞行状态、相机画面和 ROS 话题。"
+    title_en: "Ground Station"
+    description_en: "Monitor flight status, camera feeds and ROS topics in Qt."
 
 # 每行一项，顺序就是显示顺序。只写技术名称，图标会自动匹配。
 skills:

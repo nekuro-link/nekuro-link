@@ -61,10 +61,20 @@ class FieldTest(unittest.TestCase):
             md = root / "README.md"
             original = (forest.ROOT / "README.md").read_text()
             md.write_text(original)
+            en = root / "README.en.md"
+            en.write_text((forest.ROOT / en.name).read_text())
             output = root / "assets/field"
             for m in [3, 6, 9, 12]:
                 now = datetime(2027, m, 1, 20, tzinfo=forest.BEIJING)
                 px.build(root, now)
+                season = forest.season_at(now)
+                self.assertIn(f"treasure/en-{season}.svg", en.read_text())
+                self.assertIn(season.title() + " · Night", en.read_text())
+                self.assertIn("assets/field/en-night-sm.svg", en.read_text())
+                self.assertIn(
+                    md.read_text().split("banner.svg?v=")[1][:12], en.read_text()
+                )
+                self.assertNotRegex(en.read_text(), r"[一-龥]{5,}")
                 self.assertIn(
                     "treasure/" + forest.season_at(now) + ".svg", md.read_text()
                 )
@@ -72,8 +82,10 @@ class FieldTest(unittest.TestCase):
                 len(json.loads((output / "record.json").read_text())["seasons"]), 4
             )
             before = md.read_text()
+            en_before = en.read_text()
             px.build(root, now)
             self.assertEqual(md.read_text(), before)
+            self.assertEqual(en.read_text(), en_before)
             for key in ["<!-- /forest -->", "<!-- /treasure -->"]:
                 self.assertEqual(
                     before.split(key)[1].split("<!-- field -->")[0],

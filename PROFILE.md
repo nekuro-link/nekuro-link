@@ -4,17 +4,25 @@
 
 登录后打开编辑链接，修改需要的行，点击 **Commit changes…**，选择直接提交到 `main` 并确认。如果选择了新分支，合并到 `main` 后才会生效。
 
+## 中英文切换
+
+[中文主页](https://github.com/nekuro-link) 顶部的 English 木牌打开 [英文版](README.en.md)，点击简体中文木牌返回主页。两个页面都通过浏览器的 `prefers-color-scheme` 选择深浅色，宽度不超过 767 像素时选择手机版。季节与昼夜仍按北京时间变化。
+
+只需维护一份配置。中文和英文文案分开填写，生成器不调用机器翻译。若省略对应英文字段，英文页会沿用中文内容。更新已翻译的中文文案时，请同时修改对应英文。
+
 - `name` 是对话框里显示的名字，不会更改账号名。
-- `intro` 是个人介绍，每项另起一行。保留英文双引号，用空格缩进。
+- `intro` 和 `intro_en` 分别是中文和英文个人介绍，每项另起一行。保留英文双引号，用空格缩进。
 - `projects` 是探索日志，按排列顺序显示。复制一整组即可增加项目。图标可用 `map`（地图）、`camera`（相机）、`monitor`（显示器）、`book`（书）、`bag`（背包）。省略 `icon` 时使用书。
 - `skills` 是技术背包，每行一项。只写名称即可自动匹配像素图标，无需提供图片地址。电脑每排六项，手机每排三项。
 
-在 `projects` 末尾、`skills` 上方追加项目时，可以复制以下三行，保留行首空格。
+在 `projects` 末尾、`skills` 上方追加项目时，可以复制以下五行，保留行首空格。
 
 ```yaml
   - title: "项目名"
     icon: book
     description: "用一句话介绍自己做了什么。"
+    title_en: "Project name"
+    description_en: "Describe what you built."
 ```
 
 在 `skills` 末尾追加一行即可增加技术。
@@ -31,7 +39,7 @@
 
 在 Pixel profile 的最新一次运行中，绿色对勾代表成功。若出现红叉，打开失败的运行，点击 **render → Render desktop and mobile images**，按提示修正配置并重新提交。渲染失败时会保留上一次发布的图片。若更改了配置但图片内容相同，不产生额外提交。
 
-工作流生成四套 SVG，同时更新 README 里的图片版本和替代文字。无需编辑生成文件。四季横幅继续由 Forest seasons 按北京时间单独更新。
+工作流为每种语言各生成四套 SVG，同时更新 `README.md` 和 `README.en.md` 里的图片版本和替代文字。姓名和技术栈由两种语言共用。无需编辑生成文件。四季横幅继续由 Forest seasons 按北京时间单独更新。
 
 字体为 [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font) 12px proportional zh_hans，字体与许可文件保存在 [.github/profile/font](.github/profile/font)。
 
@@ -77,4 +85,4 @@
 
 宝箱里的宝物跟随 **Forest seasons** 的季节选项。春天是樱花信笺，夏天是萤火小灯，秋天是枫叶书签，冬天是初雪结晶。选择自动季节后，每年 3、6、9、12 月初与横幅一起换季。访客点开即可看到当季动画，再点一次就能收起。投喂入口独立保留。
 
-如要修改宝物，编辑 [.github/forest.py](.github/forest.py) 的 `TREASURES`，在安装了 `.github/profile/requirements.txt` 所列依赖的环境运行 `python .github/grove/artwork.py`，把生成的 `assets/treasure` 一并提交。
+如要修改宝物，编辑 [.github/forest.py](.github/forest.py) 的 `TREASURES` 和 `TREASURES_EN`，在安装了 `.github/profile/requirements.txt` 所列依赖的环境运行 `python .github/grove/artwork.py`，把生成的 `assets/treasure` 一并提交。
