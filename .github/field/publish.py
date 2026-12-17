@@ -250,7 +250,9 @@ def update_readme(source, folder, season, name, climate, seen, kept, en):
         animals = "、".join(sorted(seen))
         prizes = "、".join(forest.TREASURES[s][0] for s in SEASONS if s in kept)
         guide = f"动物图鉴已遇见{animals}。{ANIMALS[pet]}四季收藏已收录{prizes}。"
-    banner = f'<p><img src="{url("banner")}" width="100%" alt="{alt}"><br><sub>{status}</sub></p>'
+    # Keep each English phrase together on narrow screens. Full-width gaps allow wraps.
+    caption = status.replace(" ", "&nbsp;") if en else status
+    banner = f'<p><img src="{url("banner")}" width="100%" alt="{alt}"><br><sub>{caption}</sub></p>'
     md = replace(original, "forest", banner)
     album = f"""<picture>
   <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="{url("night-sm")}">

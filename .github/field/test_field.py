@@ -69,7 +69,8 @@ class FieldTest(unittest.TestCase):
                 px.build(root, now)
                 season = forest.season_at(now)
                 self.assertIn(f"treasure/en-{season}.svg", en.read_text())
-                self.assertIn(season.title() + " · Night", en.read_text())
+                self.assertIn(season.title() + "&nbsp;·&nbsp;Night", en.read_text())
+                self.assertIn("Visitor&nbsp;·&nbsp;", en.read_text())
                 self.assertIn("assets/field/en-night-sm.svg", en.read_text())
                 self.assertIn(
                     md.read_text().split("banner.svg?v=")[1][:12], en.read_text()
