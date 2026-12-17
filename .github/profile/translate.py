@@ -10,7 +10,7 @@ import sys
 CACHE = Path(".github/profile/translations.json")
 HAN = re.compile(r"[\u3400-\u9fff]")
 TERMS = re.compile(
-    r"[A-Za-z][a-zA-Z0-9]*(?:[./_-][a-zA-Z0-9]+)*(?:\+\+|#)?|\d+(?:\.\d+)?[a-zA-Z]*"
+    r"云台|[A-Za-z][a-zA-Z0-9]*(?:[./_-][a-zA-Z0-9]+)*(?:\+\+|#)?|\d+(?:\.\d+)?[a-zA-Z]*"
 )
 STYLE = {
     "intro": "a personal bio in the first person",
@@ -89,7 +89,6 @@ def generate(kind, source):
             "--no-warmup",
             "--no-display-prompt",
             "--no-escape",
-            "--log-disable",
             "--no-perf",
             "--color",
             "off",
@@ -106,6 +105,7 @@ def generate(kind, source):
         ],
         check=True,
         stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
         text=True,
         timeout=120,
         stdin=subprocess.DEVNULL,
@@ -117,17 +117,19 @@ def translate(kind, source):
     if "<|" in source:
         raise ValueError("请移除特殊控制标记。")
     value = generate(kind, source)
-    missing = [term for term in TERMS.findall(source) if term not in value]
-    if missing:
-        # Give the model an unambiguous placeholder for names it tried to rewrite.
-        aliases = {term: f"TECH{i}X" for i, term in enumerate(dict.fromkeys(missing))}
-        masked = TERMS.sub(lambda m: aliases.get(m.group(), m.group()), source)
+    terms = {
+        term: "gimbal" if term == "云台" else term for term in TERMS.findall(source)
+    }
+    if any(term not in value for term in terms.values()):
+        # Mask technical names on retry and restore their exact spelling.
+        aliases = {term: f"TECH{i}X" for i, term in enumerate(terms)}
+        masked = TERMS.sub(lambda m: aliases[m.group()], source)
         alternative = generate(kind, masked)
         if all(alias in alternative for alias in aliases.values()):
             for term, alias in aliases.items():
-                alternative = alternative.replace(alias, term)
+                alternative = alternative.replace(alias, terms[term])
             value = alternative
-        missing = [term for term in TERMS.findall(source) if term not in value]
+    missing = [term for term in terms.values() if term not in value]
     if missing:
         raise ValueError(f"英文缺少原文中的术语或数字 {missing}，停止发布。")
     if (
@@ -140,7 +142,9 @@ def translate(kind, source):
         or len(value) > max(150, len(source) * 8)
     ):
         raise ValueError(f"{kind} 翻译不完整，停止发布。")
-    return value
+    return re.sub(
+        r"\b(control|aim|steer) gimbal\b", r"\1 the gimbal", value, flags=re.I
+    )
 
 
 def main():

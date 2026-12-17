@@ -63,6 +63,9 @@ def live():
     cfg["projects"] = [
         ("map", "无人机定位测试", "利用 FAST-LIO2 和 ROS 向 PX4 发送实时定位数据。")
     ]
+    cfg["projects"].append(
+        ("cam", "Tracking", "用 YOLOv8s 和 BoT-SORT 跟踪移动目标并控制云台。")
+    )
     new = tr.refresh(cfg, {}, tr.translate)
     en = tr.english(cfg, new)
     for kind, sentence in tr.fields(en):
