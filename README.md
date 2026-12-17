@@ -5,7 +5,7 @@
 </p>
 
 <!-- forest -->
-<p><img src="assets/field/banner.svg?v=f5f87098eeac" width="100%" alt="冬日森林里，黑猫伸爪去接晚霞中的雪花。"><br><sub>冬季 · 黄昏 · 飘雪　　上弦月 53.2%　　林中访客 · 雪兔</sub></p>
+<p><img src="assets/field/banner.svg?v=8693136c0bf9" width="100%" alt="冬日森林里，黑猫在灯笼旁赏月。"><br><sub>冬季 · 夜晚 · 晴朗　　上弦月 53.2%　　林中访客 · 猫头鹰</sub></p>
 <!-- /forest -->
 
 <picture>
@@ -33,10 +33,10 @@
 
 <!-- field -->
 <picture>
-  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/field/night-sm.svg?v=b17708e56a97">
-  <source media="(max-width: 767px)" srcset="assets/field/day-sm.svg?v=c0d809b2855b">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/field/night.svg?v=8991f2b6d583">
-  <img width="100%" src="assets/field/day.svg?v=a6900473b768" alt="动物图鉴已遇见雪兔。它在雪地里跳了两下，留下一串梅花脚印。四季收藏已收录初雪结晶。">
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/field/night-sm.svg?v=6d260599fad9">
+  <source media="(max-width: 767px)" srcset="assets/field/day-sm.svg?v=f4478c30789a">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/field/night.svg?v=259f85dfb072">
+  <img width="100%" src="assets/field/day.svg?v=16d728b13138" alt="动物图鉴已遇见猫头鹰、雪兔。它替黑猫守夜，听得见远处的虫鸣。四季收藏已收录初雪结晶。">
 </picture>
 <!-- /field -->
 
