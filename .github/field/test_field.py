@@ -54,6 +54,89 @@ class FieldTest(unittest.TestCase):
                 self.assertNotIn("script", img.lower())
                 self.assertNotIn("https:", img)
 
+    def test_wind_layers(self):
+        from base64 import b64decode
+        from struct import unpack
+
+        for season in forest.SEASONS:
+            for phase in sky.PHASE:
+                layers = sky.breeze.read_layers(season + phase)
+                self.assertEqual(
+                    {data[0] for *_, data, png in layers if data}, set(sky.breeze.FLEX)
+                )
+                for x, y, w, h, info, png in layers:
+                    content = b64decode(png, validate=True)
+                    self.assertTrue(content.startswith(b"\x89PNG\r\n\x1a\n"))
+                    self.assertEqual(unpack(">II", content[16:24]), (w, h))
+
+    def test_wind_strength_and_loop(self):
+        b = sky.breeze
+        for weather in range(len(sky.WEATHER)):
+            for kind in b.FLEX:
+                for variant in range(5):
+                    pts = [
+                        b.offset(i / 100, kind, variant, b.WIND[weather])
+                        for i in range(101)
+                    ]
+                    self.assertEqual(pts[0], pts[-1])
+                    self.assertTrue(all(max(abs(x), abs(y)) <= 6 for x, y in pts))
+
+        def spread(season, weather):
+            dx = [
+                b.offset(i / 100, "crown", 2, b.strength(season, weather))[0]
+                for i in range(100)
+            ]
+            return max(dx) - min(dx)
+
+        self.assertGreater(spread("winter", 5), 0)
+        self.assertGreater(spread("summer", 4), spread("summer", 0))
+        self.assertLess(b.strength("winter", 0), b.strength("summer", 0))
+
+    def test_wind_weather(self):
+        lunar = sky.moon(date(2026, 12, 17))
+        for season in forest.SEASONS:
+            for weather in set(sky.PALETTES[season]):
+                pic = sky.draw(season, "day", (1, weather, 1, lunar))
+                self.assertIn("animation:windcrown", pic)
+                self.assertIn("animation:windfir", pic)
+                self.assertEqual("animation:ripple " in pic, weather in (3, 4))
+                self.assertEqual(
+                    "animation:flipbutterflies " in pic,
+                    season in ("spring", "summer") and weather not in (3, 4),
+                )
+                if season == "winter":
+                    self.assertEqual("animation:snow " in pic, weather == 5)
+                self.assertIn("circle{animation:none!important}", pic)
+
+    def test_chase_sheet(self):
+        from struct import unpack
+
+        for key in ("chase", "play"):
+            png = (sky.ART / (key + ".png")).read_bytes()
+            self.assertEqual(unpack(">II", png[16:24]), (88 * 8, 80 * 6))
+            body = sky.cat_sheet(key)
+            self.assertIn('x="222" y="60" width="88"', body)
+            self.assertEqual(body.count("transform:translate("), 48)
+            self.assertIn("translate(-616px,-400px)", body)
+
+    def test_festival_keeps_calendar_treasure(self):
+        with tempfile.TemporaryDirectory() as tmp, redirect_stdout(StringIO()):
+            root = Path(tmp)
+            for name in ("README.md", "README.en.md"):
+                (root / name).write_bytes((forest.ROOT / name).read_bytes())
+            now = datetime(2027, 7, 15, 20, tzinfo=forest.BEIJING)
+            for selected in ("fest", "auto"):
+                px.build(root, now, scene=selected)
+                cn = (root / "README.md").read_text()
+                en = (root / "README.en.md").read_text()
+                self.assertIn("treasure/summer.svg", cn)
+                self.assertIn("treasure/en-summer.svg", en)
+                if selected == "fest":
+                    self.assertIn("春节烟花", cn)
+                    self.assertIn("Lunar New Year fireworks", en)
+                record = json.loads((root / "assets/field/record.json").read_text())
+                self.assertEqual(record["seasons"], ["summer"])
+
     def test_notebook(self):
         with tempfile.TemporaryDirectory() as tmp, redirect_stdout(StringIO()):
             root = Path(tmp)

@@ -3,6 +3,7 @@
 from base64 import b64encode
 from hashlib import sha256
 import math
+import breeze
 from pathlib import Path
 import random
 from functools import lru_cache
@@ -121,26 +122,41 @@ def moon_pixels(angle, lit, x, y, r):
 
 
 STYLE = """
-@keyframes catX{to{transform:translateX(-640px)}}
-@keyframes catY{to{transform:translateY(-480px)}}
+@keyframes shaft{0%,100%{opacity:.22;transform:translateX(-1px)}33%{opacity:.8;transform:translateX(1px)}60%{opacity:.03;transform:translateX(2px)}}
+@keyframes dapple{0%,100%{opacity:.22}34%{opacity:1;transform:translateX(2px)}63%{opacity:.1;transform:translateX(3px)}}
+@keyframes mist{0%,100%{transform:translateX(-12px)}50%{transform:translateX(12px)}}
+@keyframes ripple{0%{transform:scale(.15);opacity:0}10%{opacity:.94}84%,100%{transform:scale(1);opacity:0}}
+@keyframes roam{0%,100%{transform:translate(0,0)}35%{transform:translate(5px,-3px)}67%{transform:translate(-2px,-5px)}}
 @keyframes petX{to{transform:translateX(-768px)}}
 @keyframes drift{to{transform:translateX(42px)}}
-@keyframes rain{to{transform:translate(-43px,190px)}}
+@keyframes rain{to{transform:translate(43px,190px)}}
 @keyframes snow{0%{transform:translate(0,-12px)}40%{transform:translate(12px,66px)}70%{transform:translate(6px,123px)}100%{transform:translate(25px,182px)}}
 @keyframes shine{0%,100%{opacity:.08}50%{opacity:.96}}
 @keyframes thunder{0%,87%,91%,100%{opacity:0}89%{opacity:.36}}
 @keyframes meteor{0%,27%,100%{opacity:0}5%,20%{opacity:1}0%{transform:translate(0,0)}27%,100%{transform:translate(-69px,42px)}}
-@media(prefers-reduced-motion:reduce){g,path,rect,ellipse{animation:none!important}}
+@media(prefers-reduced-motion:reduce){g,path,rect,ellipse,circle{animation:none!important}}
 """
 
 
-def cat_sheet(key):
-    return (
-        '<svg x="230" y="60" width="80" height="80" overflow="hidden">'
-        '<g style="animation:catY 8s steps(6) infinite"><g style="animation:catX 1.33333333s steps(8) infinite">'
-        + image(key, 0, 0, 640, 480)
-        + "</g></g></svg>"
+def sheet(key, x, y, w, h):
+    # A single clock, so that the row and column never disagree on a frame boundary.
+    anim = "".join(
+        f"{i * 100 / 48:.6f}%{{transform:translate({-(i % 8) * w}px,{-(i // 8) * h}px)}}"
+        for i in range(48)
     )
+    return (
+        f"<style>@keyframes flip{key}{{{anim}}}</style>"
+        f'<svg x="{x}" y="{y}" width="{w}" height="{h}" overflow="hidden">'
+        f'<g style="animation:flip{key} 8s steps(1,end) infinite">'
+        + image(key, 0, 0, w * 8, h * 6)
+        + "</g></svg>"
+    )
+
+
+def cat_sheet(key):
+    if key in ("chase", "play"):
+        return sheet(key, 222, 60, 88, 80)
+    return sheet(key, 230, 60, 80, 80)
 
 
 def visitor(pet):
@@ -163,7 +179,8 @@ def draw(season, scene, conditions):
         '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 400 160" shape-rendering="crispEdges">',
         "<style>" + STYLE + "</style>",
         '<defs><radialGradient id="veil"><stop stop-color="#ebf5ff"/><stop offset="1" stop-color="#d1e4ec" stop-opacity="0"/></radialGradient></defs>',
-        image(season + PHASE[phase], 0, 0, 400, 160),
+        breeze.forest(season, PHASE[phase], weather),
+        breeze.light(phase, weather),
     ]
     put = parts.append
     if night:
@@ -218,9 +235,15 @@ def draw(season, scene, conditions):
     }.get(scene, "cat")
     if wet and key == "cat":
         key = "rain"
+    if wet:
+        put(breeze.pools())
+    if season in ("spring", "summer") and phase < 2 and not wet and scene != "feed":
+        put(sheet("butterflies", 130, 74, 128, 48))
     put(cat_sheet(key))
     put(visitor(pet))
     if phase == 3 or (season == "summer" and not wet):
+        if season == "summer":
+            put('<g style="animation:roam 8s ease-in-out infinite">')
         for j in range(19):
             x, y = (
                 (R.randrange(20, 382), R.randrange(58, 142))
@@ -233,14 +256,14 @@ def draw(season, scene, conditions):
             put(
                 f'<circle cx="{x}" cy="{y}" r="{1 if y > 50 else 0.52}" fill="#{color}" style="animation:shine {2 + j % 5}s infinite -{j / 3:.1f}s"/>'
             )
+        if season == "summer":
+            put("</g>")
     if weather == 4:
         put(
             '<g opacity="0" style="animation:thunder 11s infinite"><rect width="400" height="160" fill="#c5d6ff" opacity=".55"/><path d="M233 0l-14 21h6l-17 23h8l-15 20" fill="none" stroke="#fff"/></g>'
         )
-    if wet or weather == 5 or season != "summer":
-        total = (
-            260 if wet else 300 if weather == 5 else 65 if season == "winter" else 32
-        )
+    if wet or weather == 5 or season in ("spring", "autumn"):
+        total = 260 if wet else 300 if weather == 5 else 32
         colors = (
             ("a0d4fa", "a0d4fa", "c8e3ff")
             if wet
@@ -258,7 +281,7 @@ def draw(season, scene, conditions):
                 if weather == 5
                 else (8 + j % 9)
             )
-            path = "l-1 5" if wet else "h1v1" if j % 3 else "h2"
+            path = "l1 5" if wet else "h1v1" if j % 3 else "h2"
             put(
                 f'<path d="M{R.randrange(-28, 445)} -4{path}" stroke="#{R.choice(colors)}" opacity="{0.54 if wet or j % 4 else 0.9}" style="animation:{"rain" if wet else "snow"} {dur:.2f}s linear -{dur * R.random():.3f}s infinite"/>'
             )

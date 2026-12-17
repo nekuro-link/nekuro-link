@@ -185,10 +185,11 @@ def build(root, now, season="auto", scene="auto"):
     if season == "auto":
         season = forest.season_at(local)
     name = forest.select(local, season, scene)
-    if name == "winter-fest":
-        season = "winter"
+    # Festival art is always snowy. Only the date or an explicit season
+    # selection should change the treasure and the persistent collection.
+    banner_season = "winter" if name == "winter-fest" else season
     scene = name.split("-")[-1]
-    climate = sky.conditions(local, season, scene)
+    climate = sky.conditions(local, banner_season, scene)
     pet = climate[2]
     folder = root / "assets/field"
     folder.mkdir(exist_ok=True, parents=True)
@@ -210,16 +211,20 @@ def build(root, now, season="auto", scene="auto"):
         )
         + "\n"
     )
-    (folder / "banner.svg").write_text(sky.draw(season, scene, climate))
+    (folder / "banner.svg").write_text(sky.draw(banner_season, scene, climate))
     for en in (False, True):
         source = root / ("README.en.md" if en else "README.md")
         for mobile in (False, True):
             for dark in (False, True):
                 panel(folder, season, pet, seen, kept, dark, mobile, en)
-        update_readme(source, folder, season, name, climate, seen, kept, en)
+        update_readme(
+            source, folder, banner_season, name, climate, seen, kept, en, season
+        )
 
 
-def update_readme(source, folder, season, name, climate, seen, kept, en):
+def update_readme(
+    source, folder, season, name, climate, seen, kept, en, collection_season=None
+):
     original = source.read_text()
     scene = name.split("-")[-1]
     phase, weather, pet, (_, fraction, moon) = climate
@@ -261,7 +266,7 @@ def update_readme(source, folder, season, name, climate, seen, kept, en):
   <img width="100%" src="{url("day")}" alt="{guide}">
 </picture>"""
     md = replace(md, "field", album)
-    md = forest.treasure_card(md, season, en)
+    md = forest.treasure_card(md, collection_season or season, en)
     if md != original:
         source.write_text(md)
     print(status, name)
