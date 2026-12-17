@@ -20,14 +20,14 @@
 
 <!-- grove -->
 <picture>
-  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/grove/en-night-sm.svg?v=e1bbedef282d">
-  <source media="(max-width: 767px)" srcset="assets/grove/en-day-sm.svg?v=850aebab7362">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/grove/en-night.svg?v=95d4c08aa142">
-  <img width="100%" src="assets/grove/en-day.svg?v=186409c2b204" alt="Pixel achievements unlocked 3 / 6. Trailhead, Night Owl, Cat Friend. Contribution Forest">
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/grove/en-night-sm.svg?v=e003661c71ba">
+  <source media="(max-width: 767px)" srcset="assets/grove/en-day-sm.svg?v=55242ce56d1d">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/grove/en-night.svg?v=e7bb5eafa4a8">
+  <img width="100%" src="assets/grove/en-day.svg?v=f0d3298c2b2d" alt="Pixel achievements unlocked 3 / 6. Trailhead, Night Owl, Cat Friend. Contribution Forest">
 </picture>
 <picture>
   <source media="(max-width: 767px)" srcset="assets/grove/forest-sm.gif?v=00519192c3fa">
-  <img width="100%" src="assets/grove/forest.gif?v=525d846ed137" alt="17 contributions in 2026. December (17)">
+  <img width="100%" src="assets/grove/forest.gif?v=525d846ed137" alt="18 contributions in 2026. December (18)">
 </picture>
 <!-- /grove -->
 
