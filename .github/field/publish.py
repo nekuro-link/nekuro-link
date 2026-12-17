@@ -123,7 +123,7 @@ def panel(folder, season, pet, seen, kept, dark, mobile, en=False):
     )
     heading(
         20,
-        "Wildlife Journal" if en else "动物图鉴",
+        "Wildlife Guide" if en else "动物图鉴",
         ("" if en else "已遇见 ") + f"{len(seen)} / 6",
         "paw",
     )
@@ -237,7 +237,7 @@ def update_readme(source, folder, season, name, climate, seen, kept, en):
             alt = SCENES_EN["rain"]
         animals = ", ".join(PETS_EN[i] for i, key in enumerate(sky.PETS) if key in seen)
         prizes = ", ".join(forest.TREASURES_EN[s][0] for s in SEASONS if s in kept)
-        guide = f"Wildlife Journal. {animals}. {ANIMALS_EN[pet]} Seasonal Collection. {prizes}."
+        guide = f"Wildlife Guide. {animals}. {ANIMALS_EN[pet]} Seasonal Collection. {prizes}."
     else:
         status = f"{'春夏秋冬'[SEASONS.index(season)]}季 · {sky.LABELS[phase]} · {sky.WEATHER[weather]}　　{moon} {fraction:.1%}　　林中访客 · {sky.PETS[pet]}"
         alt = forest.describe(name)

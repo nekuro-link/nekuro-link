@@ -1,15 +1,15 @@
 {
   "intro": {
-    "我是一名喜欢折腾无人机的技术宅。想让它知道自己在哪儿，也能看懂眼前的世界。": "I tinker with drones to help them navigate and make sense of the world around them."
+    "我是一名喜欢折腾无人机的技术宅。想让它知道自己在哪儿，也能看懂眼前的世界。": "I tinker with drones so they can tell where they are and understand what they see."
   },
   "title": {
-    "无人机定位": "Localization",
-    "视觉跟踪": "Tracking",
+    "无人机定位": "Drone Localization",
+    "视觉跟踪": "Visual Tracking",
     "地面站": "Ground Station"
   },
   "description": {
-    "通过 ROS 将 FAST-LIO2 的里程计数据转发给 PX4。": "Relay FAST-LIO2 odometry to PX4 via ROS.",
-    "根据指令选择目标，用 YOLOv8s 和 BoT-SORT 跟踪并联动云台。": "Track targets with YOLOv8s and BoT-SORT and aim the gimbal.",
-    "用 Qt 集中查看飞行状态、相机画面和 ROS 话题。": "Monitor flight status, camera feeds and ROS topics in Qt."
+    "通过 ROS 将 FAST-LIO2 的里程计数据转发给 PX4。": "Relays FAST-LIO2 odometry to PX4 via ROS.",
+    "根据指令选择目标，用 YOLOv8s 和 BoT-SORT 跟踪并联动云台。": "Selects a target on command, tracks it with YOLOv8s and BoT-SORT, and keeps the gimbal aimed at it.",
+    "用 Qt 集中查看飞行状态、相机画面和 ROS 话题。": "Shows flight status, camera feeds and ROS topics in one Qt app."
   }
 }

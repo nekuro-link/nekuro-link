@@ -9,21 +9,21 @@
 <!-- /forest -->
 
 <picture>
-  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/profile/en-night-sm.svg?v=24b5dc3006ed">
-  <source media="(max-width: 767px)" srcset="assets/profile/en-day-sm.svg?v=24b5dc3006ed">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile/en-night.svg?v=24b5dc3006ed">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile/en-day.svg?v=24b5dc3006ed">
-  <img width="100%" src="assets/profile/en-day.svg?v=24b5dc3006ed" alt="Nekuro I tinker with drones to help them navigate and make sense of the world around them. Localization · Relay FAST-LIO2 odometry to PX4 via ROS. Tracking · Track targets with YOLOv8s and BoT-SORT and aim the gimbal. Ground Station · Monitor flight status, camera feeds and ROS topics in Qt. C++, Python, Linux, ROS, Qt, PX4">
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/profile/en-night-sm.svg?v=ce3ee77115ed">
+  <source media="(max-width: 767px)" srcset="assets/profile/en-day-sm.svg?v=ce3ee77115ed">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile/en-night.svg?v=ce3ee77115ed">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile/en-day.svg?v=ce3ee77115ed">
+  <img width="100%" src="assets/profile/en-day.svg?v=ce3ee77115ed" alt="Nekuro I tinker with drones so they can tell where they are and understand what they see. Drone Localization · Relays FAST-LIO2 odometry to PX4 via ROS. Visual Tracking · Selects a target on command, tracks it with YOLOv8s and BoT-SORT, and keeps the gimbal aimed at it. Ground Station · Shows flight status, camera feeds and ROS topics in one Qt app. C++, Python, Linux, ROS, Qt, PX4">
 </picture>
 
 <!-- Pixel lettering: Fusion Pixel Font (https://github.com/TakWolf/fusion-pixel-font), SIL OFL 1.1. -->
 
 <!-- grove -->
 <picture>
-  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/grove/en-night-sm.svg?v=a0fa25057f70">
-  <source media="(max-width: 767px)" srcset="assets/grove/en-day-sm.svg?v=d4581a42ea4d">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/grove/en-night.svg?v=9b559ae533f7">
-  <img width="100%" src="assets/grove/en-day.svg?v=13f6c783e4ca" alt="Pixel achievements unlocked 3 / 6. Trailhead, Night Owl, Cat Friend. Contribution Forest">
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/grove/en-night-sm.svg?v=ed592ab1283e">
+  <source media="(max-width: 767px)" srcset="assets/grove/en-day-sm.svg?v=f742b1c658a1">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/grove/en-night.svg?v=7d566f7616bd">
+  <img width="100%" src="assets/grove/en-day.svg?v=46ff275fe1ed" alt="Pixel achievements unlocked 3 / 6. Trailhead, Night Owl, Cat Friend. Contribution Forest">
 </picture>
 <picture>
   <source media="(max-width: 767px)" srcset="assets/grove/forest-sm.gif?v=4eba458650e5">
@@ -33,10 +33,10 @@
 
 <!-- field -->
 <picture>
-  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/field/en-night-sm.svg?v=b3ca2f36f902">
-  <source media="(max-width: 767px)" srcset="assets/field/en-day-sm.svg?v=f2cf178f7b51">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/field/en-night.svg?v=0d33b211e28b">
-  <img width="100%" src="assets/field/en-day.svg?v=abf1e31fa148" alt="Wildlife Journal. Snow Hare. Two hops left tiny paw prints in the snow. Seasonal Collection. First Snow.">
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/field/en-night-sm.svg?v=0bbc90a41cde">
+  <source media="(max-width: 767px)" srcset="assets/field/en-day-sm.svg?v=174723eb7b20">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/field/en-night.svg?v=f82bd6720a64">
+  <img width="100%" src="assets/field/en-day.svg?v=b826f8691fde" alt="Wildlife Guide. Snow Hare. Two hops left tiny paw prints in the snow. Seasonal Collection. First Snow.">
 </picture>
 <!-- /field -->
 
@@ -53,7 +53,7 @@
 </details>
 
 <details>
-<summary>🐟 Feed the black cat a fish</summary>
+<summary>🐟 Give the black cat a fish treat</summary>
 
 <picture>
   <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/treat/en-night-sm.svg">

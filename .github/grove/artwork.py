@@ -25,11 +25,11 @@ BADGES = {
 
 BADGES_EN = {
     "first": ("Trailhead", "Public repo"),
-    "moon": ("Night Owl", "Late commit"),
+    "moon": ("Night Owl", "Late-night commit"),
     "cat": ("Cat Friend", "Treats enabled"),
     "star": ("Stargazer", "First star"),
     "week": ("On a Roll", "7-day streak"),
-    "hundred": ("Guardian", "100 per year"),
+    "hundred": ("Guardian", "100 contributions/year"),
 }
 
 
@@ -103,7 +103,11 @@ def shelf(path, unlocked, year, total, dark, mobile, en=False):
             )
             r.end()
         r.word(x, y + 92, label, sub if locked else fg, 1.55, True)
-        r.word(x, y + 116, desc, sub, 1.25, True)
+        if en and r.units(desc) * 1.25 > 125:
+            for j, line in enumerate(r.wrap(desc, 1.18, 120)):
+                r.word(x, y + 111 + 17 * j, line, sub, 1.18, True)
+        else:
+            r.word(x, y + 116, desc, sub, 1.25, True)
     y = 216 + (141 if mobile else 0)
     if en:
         info = f"{year} · {total}"

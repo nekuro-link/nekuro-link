@@ -865,9 +865,9 @@ rrrrrrrrs
                     word(51, y + 38 + 20 * j, line, sub, 1.25)
                 y += 38 + 20 * len(lines)
             else:
-                font_size, divider, left = (1.59, 194, 210) if en else (1.67, 163, 185)
+                font_size, divider, left = (1.59, 226, 242) if en else (1.67, 163, 185)
                 titles = wrap(label, font_size, divider - 60 if en else 104)
-                lines = wrap(txt, 1.48, 582 if en else 602)
+                lines = wrap(txt, 1.48, 550 if en else 602)
                 count = max(len(titles), len(lines))
                 for j, line in enumerate(titles):
                     word(52, y + 21 + 25 * j, line, fg, font_size)
