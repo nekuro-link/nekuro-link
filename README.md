@@ -5,7 +5,7 @@
 </p>
 
 <!-- forest -->
-<p><img src="assets/field/banner.svg?v=96eca80c9a7a" width="100%" alt="冬日森林里，黑猫蜷在灯笼旁睡着了。"><br><sub>冬季 · 夜晚 · 薄雾　　盈凸月 63.5%　　林中访客 · 猫头鹰</sub></p>
+<p><img src="assets/field/banner.svg?v=e5ca938e2954" width="100%" alt="冬日森林里，黑猫蜷在灯笼旁睡着了。"><br><sub>冬季 · 夜晚 · 薄雾　　盈凸月 73.5%　　林中访客 · 猫头鹰</sub></p>
 <!-- /forest -->
 
 <picture>
