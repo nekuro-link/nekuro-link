@@ -5,7 +5,7 @@
 </p>
 
 <!-- forest -->
-<p><img src="assets/field/banner.svg?v=96eca80c9a7a" width="100%" alt="A black cat sleeps beside a lantern."><br><sub>Winter&nbsp;·&nbsp;Night&nbsp;·&nbsp;Mist　　Waxing&nbsp;gibbous&nbsp;·&nbsp;63.5%　　Visitor&nbsp;·&nbsp;Owl</sub></p>
+<p><img src="assets/field/banner.svg?v=8f6a3c7e9eb9" width="100%" alt="A black cat stretches in the morning light."><br><sub>Winter&nbsp;·&nbsp;Dawn&nbsp;·&nbsp;Snow　　Waxing&nbsp;gibbous&nbsp;·&nbsp;63.5%　　Visitor&nbsp;·&nbsp;Snow&nbsp;Hare</sub></p>
 <!-- /forest -->
 
 <picture>
@@ -33,10 +33,10 @@
 
 <!-- field -->
 <picture>
-  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/field/en-night-sm.svg?v=53adfb901b08">
-  <source media="(max-width: 767px)" srcset="assets/field/en-day-sm.svg?v=ed50253b1954">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/field/en-night.svg?v=a45487f80f2c">
-  <img width="100%" src="assets/field/en-day.svg?v=994eb16e2e36" alt="Wildlife Guide. Owl, Snow Hare. The owl listens for crickets while the cat sleeps. Seasonal Collection. First Snow.">
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/field/en-night-sm.svg?v=07475bf78eef">
+  <source media="(max-width: 767px)" srcset="assets/field/en-day-sm.svg?v=84a9de42a5d3">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/field/en-night.svg?v=9046348019b2">
+  <img width="100%" src="assets/field/en-day.svg?v=fc55f71552f6" alt="Wildlife Guide. Owl, Snow Hare. Two hops left tiny paw prints in the snow. Seasonal Collection. First Snow.">
 </picture>
 <!-- /field -->
 
