@@ -5,7 +5,7 @@
 </p>
 
 <!-- forest -->
-<p><img src="assets/field/banner.svg?v=f5f87098eeac" width="100%" alt="冬日森林里，黑猫伸爪去接晚霞中的雪花。"><br><sub>冬季 · 黄昏 · 飘雪　　亏凸月 83.1%　　林中访客 · 雪兔</sub></p>
+<p><img src="assets/field/banner.svg?v=d18ad003876e" width="100%" alt="冬日森林里，黑猫蜷在灯笼旁睡着了。"><br><sub>冬季 · 夜晚 · 飘雪　　亏凸月 73.6%　　林中访客 · 雪兔</sub></p>
 <!-- /forest -->
 
 <picture>
