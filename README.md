@@ -5,7 +5,7 @@
 </p>
 
 <!-- forest -->
-<p><img src="assets/field/banner.svg?v=6e0e89d9d01f" width="100%" alt="冬日森林里，黑猫坐在石头上，望着林间小路。"><br><sub>冬季 · 白天 · 阴天　　亏凸月 52.8%　　林中访客 · 蓝雀</sub></p>
+<p><img src="assets/field/banner.svg?v=2bf8ce4aa1a2" width="100%" alt="冬日森林里，黑猫在灯笼旁赏月。"><br><sub>冬季 · 夜晚 · 晴朗　　亏凸月 52.8%　　林中访客 · 猫头鹰</sub></p>
 <!-- /forest -->
 
 <picture>
@@ -33,10 +33,10 @@
 
 <!-- field -->
 <picture>
-  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/field/night-sm.svg?v=7b2603345af3">
-  <source media="(max-width: 767px)" srcset="assets/field/day-sm.svg?v=36601c6a4c79">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/field/night.svg?v=de82ff743b58">
-  <img width="100%" src="assets/field/day.svg?v=1499dee46217" alt="动物图鉴已遇见松鼠、梅花鹿、猫头鹰、蓝雀、雪兔。它在晴朗的林间，给黑猫唱了一首歌。四季收藏已收录初雪结晶。">
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/field/night-sm.svg?v=386279c663b8">
+  <source media="(max-width: 767px)" srcset="assets/field/day-sm.svg?v=bd2b7ced9d84">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/field/night.svg?v=a47ea937d06c">
+  <img width="100%" src="assets/field/day.svg?v=f7a22710ceb9" alt="动物图鉴已遇见松鼠、梅花鹿、猫头鹰、蓝雀、雪兔。它替黑猫守夜，听得见远处的虫鸣。四季收藏已收录初雪结晶。">
 </picture>
 <!-- /field -->
 
