@@ -5,7 +5,7 @@
 </p>
 
 <!-- forest -->
-<p><img src="assets/field/banner.svg?v=b19843530815" width="100%" alt="A black cat watches the trail from a rock."><br><sub>Winter&nbsp;·&nbsp;Daytime&nbsp;·&nbsp;Mist　　Last&nbsp;quarter&nbsp;·&nbsp;42.4%　　Visitor&nbsp;·&nbsp;Sika&nbsp;Deer</sub></p>
+<p><img src="assets/field/banner.svg?v=ede3f916a759" width="100%" alt="A black cat watches the night sky by a lantern."><br><sub>Winter&nbsp;·&nbsp;Night&nbsp;·&nbsp;Snow　　Last&nbsp;quarter&nbsp;·&nbsp;42.4%　　Visitor&nbsp;·&nbsp;Snow&nbsp;Hare</sub></p>
 <!-- /forest -->
 
 <picture>
@@ -33,10 +33,10 @@
 
 <!-- field -->
 <picture>
-  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/field/en-night-sm.svg?v=45397678e440">
-  <source media="(max-width: 767px)" srcset="assets/field/en-day-sm.svg?v=ee91f5bcb42a">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/field/en-night.svg?v=1f6269ab9a34">
-  <img width="100%" src="assets/field/en-day.svg?v=3be378b9777c" alt="Wildlife Guide. Squirrel, Sika Deer, Owl, Snow Hare, Bluebird. Two rows of tiny hoofprints appeared on the trail at dawn. Seasonal Collection. First Snow.">
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/field/en-night-sm.svg?v=9fad90f54a52">
+  <source media="(max-width: 767px)" srcset="assets/field/en-day-sm.svg?v=1858fdb66ad7">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/field/en-night.svg?v=63648f23ce7c">
+  <img width="100%" src="assets/field/en-day.svg?v=561f32f7d839" alt="Wildlife Guide. Squirrel, Sika Deer, Owl, Snow Hare, Bluebird. Two hops left tiny paw prints in the snow. Seasonal Collection. First Snow.">
 </picture>
 <!-- /field -->
 
