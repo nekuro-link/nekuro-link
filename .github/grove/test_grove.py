@@ -86,7 +86,7 @@ class GroveTests(unittest.TestCase):
             at = datetime(2028, month, 1, tzinfo=forest.BEIJING)
             self.assertEqual(forest.season_at(at), season)
             self.assertNotEqual(forest.season_at(at - timedelta(seconds=1)), season)
-        original = (u.ROOT / "README.md").read_text()
+        original = "before\n<!-- treasure -->\n<!-- /treasure -->\nafter"
         for season in forest.SEASONS:
             updated = forest.treasure_card(original, season)
             self.assertIn(f"assets/treasure/{season}-sm.svg", updated)

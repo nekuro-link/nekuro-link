@@ -38,7 +38,7 @@ class ProfileTests(unittest.TestCase):
                     self.assertIn('href="https://github.com/nekuro-link"', md)
                     self.assertIn('/main/README.en.md"', md)
                     self.assertIn(r.html.escape(r.load_config(en)["intro"][0]), md)
-                    for section in ("profile", "grove", "field", "treat"):
+                    for section in ("profile", "grove"):
                         tag = next(
                             t
                             for t in re.findall(r"<picture>.*?</picture>", md, re.S)

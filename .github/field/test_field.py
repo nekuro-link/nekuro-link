@@ -1,7 +1,6 @@
 from contextlib import redirect_stdout
 from datetime import datetime, timedelta, date
 from io import StringIO
-import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -119,7 +118,7 @@ class FieldTest(unittest.TestCase):
             self.assertEqual(body.count("transform:translate("), 48)
             self.assertIn("translate(-616px,-400px)", body)
 
-    def test_festival_keeps_calendar_treasure(self):
+    def test_festival_override_is_temporary(self):
         with tempfile.TemporaryDirectory() as tmp, redirect_stdout(StringIO()):
             root = Path(tmp)
             for name in ("README.md", "README.en.md"):
@@ -129,15 +128,14 @@ class FieldTest(unittest.TestCase):
                 px.build(root, now, scene=selected)
                 cn = (root / "README.md").read_text()
                 en = (root / "README.en.md").read_text()
-                self.assertIn("treasure/summer.svg", cn)
-                self.assertIn("treasure/en-summer.svg", en)
                 if selected == "fest":
                     self.assertIn("春节烟花", cn)
                     self.assertIn("Lunar New Year fireworks", en)
-                record = json.loads((root / "assets/field/record.json").read_text())
-                self.assertEqual(record["seasons"], ["summer"])
+                else:
+                    self.assertIn("夏季", cn)
+                    self.assertIn("Summer", en)
 
-    def test_notebook(self):
+    def test_banner_only(self):
         with tempfile.TemporaryDirectory() as tmp, redirect_stdout(StringIO()):
             root = Path(tmp)
             (root / "assets").mkdir()
@@ -151,31 +149,26 @@ class FieldTest(unittest.TestCase):
                 now = datetime(2027, m, 1, 20, tzinfo=forest.BEIJING)
                 px.build(root, now)
                 season = forest.season_at(now)
-                self.assertIn(f"treasure/en-{season}.svg", en.read_text())
+                self.assertIn("春夏秋冬"[m // 3 - 1] + "季", md.read_text())
                 self.assertIn(season.title() + "&nbsp;·&nbsp;Night", en.read_text())
                 self.assertIn("Visitor&nbsp;·&nbsp;", en.read_text())
-                self.assertIn("assets/field/en-night-sm.svg", en.read_text())
                 self.assertIn(
                     md.read_text().split("banner.svg?v=")[1][:12], en.read_text()
                 )
                 self.assertNotRegex(en.read_text(), r"[一-龥]{5,}")
-                self.assertIn(
-                    "treasure/" + forest.season_at(now) + ".svg", md.read_text()
-                )
-            self.assertEqual(
-                len(json.loads((output / "record.json").read_text())["seasons"]), 4
-            )
+                for page in (md, en):
+                    content = page.read_text()
+                    self.assertTrue(content.rstrip().endswith("<!-- /grove -->"))
+                    self.assertNotRegex(content, r"assets/(treasure|treat)/|<!-- field -->")
+                    self.assertEqual(content.count("assets/field/"), 1)
+                    self.assertEqual(content.split("<!-- /forest -->")[1],
+                                     (forest.ROOT / page.name).read_text().split("<!-- /forest -->")[1])
+            self.assertEqual(list(output.iterdir()), [output / "banner.svg"])
             before = md.read_text()
             en_before = en.read_text()
             px.build(root, now)
             self.assertEqual(md.read_text(), before)
             self.assertEqual(en.read_text(), en_before)
-            for key in ["<!-- /forest -->", "<!-- /treasure -->"]:
-                self.assertEqual(
-                    before.split(key)[1].split("<!-- field -->")[0],
-                    original.split(key)[1].split("<!-- field -->")[0],
-                )
-            self.assertEqual(before.count("<details>"), 2)
 
 
 if __name__ == "__main__":

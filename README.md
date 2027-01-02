@@ -30,36 +30,3 @@
   <img width="100%" src="assets/grove/forest.gif?v=e6a2a5c5012e" alt="2027 年共 0 次贡献。">
 </picture>
 <!-- /grove -->
-
-<!-- field -->
-<picture>
-  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/field/night-sm.svg?v=acc97a3e87c6">
-  <source media="(max-width: 767px)" srcset="assets/field/day-sm.svg?v=69c21045aee4">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/field/night.svg?v=fe28c0734bdf">
-  <img width="100%" src="assets/field/day.svg?v=9a1761992969" alt="动物图鉴已遇见松鼠、梅花鹿、猫头鹰、蓝雀、雪兔。天刚亮，林间的小路上多了两行浅浅的蹄印。四季收藏已收录初雪结晶。">
-</picture>
-<!-- /field -->
-
-<details>
-<summary><picture><img width="24" alt="" src="assets/treasure/box.svg"></picture> 打开神秘宝箱</summary>
-
-<!-- treasure -->
-<picture>
-  <source media="(max-width: 767px)" srcset="assets/treasure/winter-sm.svg">
-  <img width="100%" src="assets/treasure/winter.svg" alt="初雪结晶。第一片落在红围巾上的雪，留给你了。">
-</picture>
-<!-- /treasure -->
-
-</details>
-
-<details>
-<summary>🐟 喂黑猫一条小鱼干</summary>
-
-<picture>
-  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/treat/night-sm.svg">
-  <source media="(max-width: 767px)" srcset="assets/treat/day-sm.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/treat/night.svg">
-  <img width="100%" src="assets/treat/day.svg" alt="黑猫抱紧小鱼干，眯起眼睛，头顶飘起爱心。喵呜，谢谢你的小鱼干！">
-</picture>
-
-</details>

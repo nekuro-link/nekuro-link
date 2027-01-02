@@ -30,36 +30,3 @@
   <img width="100%" src="assets/grove/forest.gif?v=e6a2a5c5012e" alt="0 contributions in 2027. ">
 </picture>
 <!-- /grove -->
-
-<!-- field -->
-<picture>
-  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/field/en-night-sm.svg?v=45397678e440">
-  <source media="(max-width: 767px)" srcset="assets/field/en-day-sm.svg?v=ee91f5bcb42a">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/field/en-night.svg?v=1f6269ab9a34">
-  <img width="100%" src="assets/field/en-day.svg?v=3be378b9777c" alt="Wildlife Guide. Squirrel, Sika Deer, Owl, Snow Hare, Bluebird. Two rows of tiny hoofprints appeared on the trail at dawn. Seasonal Collection. First Snow.">
-</picture>
-<!-- /field -->
-
-<details>
-<summary><picture><img width="24" alt="" src="assets/treasure/box.svg"></picture> Open the mystery chest</summary>
-
-<!-- treasure -->
-<picture>
-  <source media="(max-width: 767px)" srcset="assets/treasure/en-winter-sm.svg">
-  <img width="100%" src="assets/treasure/en-winter.svg" alt="First Snow. The first snowflake on my red scarf is yours.">
-</picture>
-<!-- /treasure -->
-
-</details>
-
-<details>
-<summary>🐟 Give the black cat a fish treat</summary>
-
-<picture>
-  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/treat/en-night-sm.svg">
-  <source media="(max-width: 767px)" srcset="assets/treat/en-day-sm.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/treat/en-night.svg">
-  <img width="100%" src="assets/treat/en-day.svg" alt="The black cat hugs the fish as hearts float up. Mew! Thanks for the fish!">
-</picture>
-
-</details>
