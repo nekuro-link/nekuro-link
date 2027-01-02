@@ -5,7 +5,7 @@
 </p>
 
 <!-- forest -->
-<p><img src="assets/field/banner.svg?v=b19843530815" width="100%" alt="A black cat watches the trail from a rock."><br><sub>Winter&nbsp;·&nbsp;Daytime&nbsp;·&nbsp;Mist　　Waning&nbsp;crescent&nbsp;·&nbsp;23.8%　　Visitor&nbsp;·&nbsp;Sika&nbsp;Deer</sub></p>
+<p><img src="assets/field/banner.svg?v=f5f87098eeac" width="100%" alt="A black cat reaches for snowflakes at sunset."><br><sub>Winter&nbsp;·&nbsp;Dusk&nbsp;·&nbsp;Snow　　Waning&nbsp;crescent&nbsp;·&nbsp;23.8%　　Visitor&nbsp;·&nbsp;Snow&nbsp;Hare</sub></p>
 <!-- /forest -->
 
 <picture>

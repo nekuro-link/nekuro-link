@@ -5,7 +5,7 @@
 </p>
 
 <!-- forest -->
-<p><img src="assets/field/banner.svg?v=b19843530815" width="100%" alt="冬日森林里，黑猫坐在石头上，望着林间小路。"><br><sub>冬季 · 白天 · 薄雾　　残月 23.8%　　林中访客 · 梅花鹿</sub></p>
+<p><img src="assets/field/banner.svg?v=f5f87098eeac" width="100%" alt="冬日森林里，黑猫伸爪去接晚霞中的雪花。"><br><sub>冬季 · 黄昏 · 飘雪　　残月 23.8%　　林中访客 · 雪兔</sub></p>
 <!-- /forest -->
 
 <picture>
