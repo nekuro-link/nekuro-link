@@ -20,10 +20,10 @@
 
 <!-- grove -->
 <picture>
-  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/grove/night-sm.svg?v=d7f818176723">
-  <source media="(max-width: 767px)" srcset="assets/grove/day-sm.svg?v=acfd75a23fb2">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/grove/night.svg?v=9479e38ebf5b">
-  <img width="100%" src="assets/grove/day.svg?v=9d3ce0a7e4d8" alt="像素成就已解锁 3 / 6。初入森林、月下旅人、黑猫之友。贡献森林">
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/grove/night-sm.svg?v=340d106bd7ad">
+  <source media="(max-width: 767px)" srcset="assets/grove/day-sm.svg?v=26b334b5d4b7">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/grove/night.svg?v=dcbce9b93f2c">
+  <img width="100%" src="assets/grove/day.svg?v=ad4e76805f3e" alt="贡献森林">
 </picture>
 <picture>
   <source media="(max-width: 767px)" srcset="assets/grove/forest-sm.gif?v=7bb4111e134f">

@@ -75,11 +75,10 @@
 - [Astronomy Engine](https://github.com/cosinekitty/astronomy) 计算当日北京时间 21 点的月相和月面照亮比例，夜景按盈亏绘制月亮。午夜和作息切换时刷新。日期、月亮朝向与亮度用于像素画，未模拟所在地的月出月落。
 - [场景生成器](.github/field/publish.py) 只更新中英文主页的横幅和天气、月相、访客说明。历史收藏记录和图片保留在仓库中。
 
-## 贡献森林与像素成就
+## 贡献森林
 
 [Contribution forest](https://github.com/nekuro-link/nekuro-link/actions/workflows/grove.yml) 每天北京时间 00:23、06:23、12:23、18:23 检查一次。需要立即刷新时，选择 **Run workflow** 和 main 分支。工作流使用仓库自带的 GitHub Actions 令牌，无需配置个人令牌。它只在内容变化时提交，运行失败会保留已发布版本。
 
 - 一棵树对应一个自然月，采用 GitHub 贡献日历日期与对外可见的数量，按北京时间选择展示年份。次年 1 月 1 日开始新一片森林。GitHub 的统计和任务排队都可能有延迟。
-- 创建公开仓库、北京时间 23:00 至次日 05:00 前提交代码、上线投喂彩蛋、自己拥有的公开仓库收到星标、连续 7 天有贡献、自然年累计 100 次贡献，分别点亮六枚徽章。夜间提交按作者时间判断，点亮前检查本人在各公开仓库默认分支最近的 100 次提交。
-- 已获得的徽章保存在 [unlocked.json](assets/grove/unlocked.json)，跨年保留。修改个人介绍和技术栈仍然只需要编辑 [profile.yml](profile.yml)。
+- 修改个人介绍和技术栈仍然只需要编辑 [profile.yml](profile.yml)。
 - [生成逻辑](.github/grove/update.py) 与 [月度森林绘制](.github/grove/trees.py) 分开维护。首页不包含预览的模拟开关和示例数据。

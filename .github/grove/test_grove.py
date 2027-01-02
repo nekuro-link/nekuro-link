@@ -1,4 +1,5 @@
 import unittest
+from xml.etree import ElementTree as ET
 from pathlib import Path
 import tempfile
 from datetime import date, datetime, timedelta
@@ -8,24 +9,21 @@ from artwork import forest
 
 
 class GroveTests(unittest.TestCase):
-    def test_year_and_streak(self):
+    def test_monthly_counts(self):
         days = {date(2027, 1, 3) - timedelta(days=d): 2 for d in range(7)}
-        monthly, streak = u.metrics(days, 2027)
-        self.assertEqual(monthly, [6] + 11 * [0])
-        self.assertEqual(streak, 7)
-        days[date(2027, 1, 1)] = 0
-        self.assertEqual(u.metrics(days, 2027)[1], 4)
+        self.assertEqual(u.monthly_counts(days, 2027), [6] + 11 * [0])
+        self.assertEqual(u.monthly_counts(days, 2026), [0] * 11 + [8])
 
-    def test_unlock_and_retain(self):
-        self.assertEqual(u.unlock([], [], False, False, [99], 6), [])
-        repos = [{"stargazers_count": 1}]
-        all_keys = u.unlock([], repos, True, True, [50, 50], 7)
-        self.assertEqual(all_keys, list(u.BADGES))
-        self.assertEqual(u.unlock(all_keys, [], False, False, [0], 0), all_keys)
-        self.assertFalse(u.late("2026-12-16T14:59:59Z"))
-        self.assertTrue(u.late("2026-12-16T15:00:00Z"))
-        self.assertTrue(u.late("2026-12-16T20:59:59Z"))
-        self.assertFalse(u.late("2026-12-16T21:00:00Z"))
+    def test_heading_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "heading.svg"
+            for en in (False, True):
+                for mobile in (False, True):
+                    for dark in (False, True):
+                        u.forest_heading(path, 2027, 1234, dark, mobile, en)
+                        svg = ET.parse(path).getroot()
+                        self.assertEqual(svg.get("height"), "61")
+                        self.assertEqual(svg.get("width"), "400" if mobile else "800")
 
     def test_invalid_data_fails_before_publishing(self):
         with patch.object(u, "calendar", return_value={}):
@@ -60,17 +58,18 @@ class GroveTests(unittest.TestCase):
             with (
                 patch.object(u, "ROOT", root),
                 patch.object(u, "DEST", dest),
-                patch.object(
-                    u, "repositories", return_value=[{"size": 0, "stargazers_count": 1}]
-                ),
+                patch.object(u, "api", side_effect=AssertionError("Unexpected API call")),
             ):
-                u.publish("test", 2028, {date(2028, 1, 1): 123})
+                u.publish(2028, {date(2028, 1, 1): 123})
+            self.assertFalse((dest / "unlocked.json").exists())
             zh = (root / "README.md").read_text()
             en = (root / "README.en.md").read_text()
             self.assertIn("2028 年共 123 次贡献", zh)
             self.assertIn("123 contributions in 2028", en)
-            self.assertIn("Stargazer", en)
-            self.assertIn("摘星者", zh)
+            self.assertIn('alt="Contribution Forest"', en)
+            self.assertIn('alt="贡献森林"', zh)
+            self.assertNotIn("achievement", en.lower())
+            self.assertNotIn("像素成就", zh)
             self.assertIn("assets/grove/en-night-sm.svg", en)
             self.assertEqual(
                 zh.split("forest.gif?v=")[1][:12], en.split("forest.gif?v=")[1][:12]
