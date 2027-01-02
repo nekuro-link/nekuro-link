@@ -20,13 +20,13 @@
 
 <!-- grove -->
 <picture>
-  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/grove/night-sm.svg?v=bb12316eb925">
-  <source media="(max-width: 767px)" srcset="assets/grove/day-sm.svg?v=68eb90fed01d">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/grove/night.svg?v=41839bd6933d">
-  <img width="100%" src="assets/grove/day.svg?v=c754efd3644a" alt="像素成就已解锁 3 / 6。初入森林、月下旅人、黑猫之友。贡献森林">
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/grove/night-sm.svg?v=d7f818176723">
+  <source media="(max-width: 767px)" srcset="assets/grove/day-sm.svg?v=acfd75a23fb2">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/grove/night.svg?v=9479e38ebf5b">
+  <img width="100%" src="assets/grove/day.svg?v=9d3ce0a7e4d8" alt="像素成就已解锁 3 / 6。初入森林、月下旅人、黑猫之友。贡献森林">
 </picture>
 <picture>
-  <source media="(max-width: 767px)" srcset="assets/grove/forest-sm.gif?v=0b890ff6df9d">
-  <img width="100%" src="assets/grove/forest.gif?v=e6a2a5c5012e" alt="2027 年共 0 次贡献。">
+  <source media="(max-width: 767px)" srcset="assets/grove/forest-sm.gif?v=7bb4111e134f">
+  <img width="100%" src="assets/grove/forest.gif?v=2737a96357a0" alt="2027 年共 1 次贡献。1月 1 次">
 </picture>
 <!-- /grove -->
