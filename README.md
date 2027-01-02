@@ -20,13 +20,13 @@
 
 <!-- grove -->
 <picture>
-  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/grove/night-sm.svg?v=340d106bd7ad">
-  <source media="(max-width: 767px)" srcset="assets/grove/day-sm.svg?v=26b334b5d4b7">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/grove/night.svg?v=dcbce9b93f2c">
-  <img width="100%" src="assets/grove/day.svg?v=ad4e76805f3e" alt="贡献森林">
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/grove/night-sm.svg?v=6174805c1444">
+  <source media="(max-width: 767px)" srcset="assets/grove/day-sm.svg?v=3d5c31b592ac">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/grove/night.svg?v=67e4b28e6621">
+  <img width="100%" src="assets/grove/day.svg?v=e590908bd039" alt="贡献森林">
 </picture>
 <picture>
-  <source media="(max-width: 767px)" srcset="assets/grove/forest-sm.gif?v=7bb4111e134f">
-  <img width="100%" src="assets/grove/forest.gif?v=2737a96357a0" alt="2027 年共 1 次贡献。1月 1 次">
+  <source media="(max-width: 767px)" srcset="assets/grove/forest-sm.gif?v=75907b3750f3">
+  <img width="100%" src="assets/grove/forest.gif?v=4f4a2e4718ee" alt="2027 年共 2 次贡献。1月 2 次">
 </picture>
 <!-- /grove -->

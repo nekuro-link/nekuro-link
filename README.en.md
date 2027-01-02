@@ -20,13 +20,13 @@
 
 <!-- grove -->
 <picture>
-  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/grove/en-night-sm.svg?v=6106847516e4">
-  <source media="(max-width: 767px)" srcset="assets/grove/en-day-sm.svg?v=7e69d95c2826">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/grove/en-night.svg?v=bced5ae6eef7">
-  <img width="100%" src="assets/grove/en-day.svg?v=16bbf0d502d3" alt="Contribution Forest">
+  <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="assets/grove/en-night-sm.svg?v=cb44a2ee5c96">
+  <source media="(max-width: 767px)" srcset="assets/grove/en-day-sm.svg?v=f11d3338b2b8">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/grove/en-night.svg?v=d20370dc3a42">
+  <img width="100%" src="assets/grove/en-day.svg?v=c11ec4f41df5" alt="Contribution Forest">
 </picture>
 <picture>
-  <source media="(max-width: 767px)" srcset="assets/grove/forest-sm.gif?v=7bb4111e134f">
-  <img width="100%" src="assets/grove/forest.gif?v=2737a96357a0" alt="1 contribution in 2027. January (1)">
+  <source media="(max-width: 767px)" srcset="assets/grove/forest-sm.gif?v=75907b3750f3">
+  <img width="100%" src="assets/grove/forest.gif?v=4f4a2e4718ee" alt="2 contributions in 2027. January (2)">
 </picture>
 <!-- /grove -->
